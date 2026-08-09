@@ -19,7 +19,8 @@
     "docker:build": "docker compose build",
     "docker:logs": "docker compose logs -f",
     "docker:ps": "docker compose ps",
-    "docker:test": "ts-node -r dotenv/config backend/tests/x402-payment.test.ts"
+    "docker:test": "ts-node -r dotenv/config backend/tests/x402-payment.test.ts",
+    "e2e:test": "ts-node -r dotenv/config scripts/verify_full_system.ts"
   },
   "engines": {
     "node": ">=22.0",

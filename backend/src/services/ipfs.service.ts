@@ -110,6 +110,8 @@ export class KuboIpfsService implements IIpfsService {
   }
 }
 
+const singletonMockIpfsService = new MockIpfsService()
+
 /**
  * Factory method to acquire configured IPFS service instance.
  */
@@ -121,6 +123,6 @@ export function getIpfsService(provider = config.ipfsProvider): IIpfsService {
       return new KuboIpfsService()
     case 'mock':
     default:
-      return new MockIpfsService()
+      return singletonMockIpfsService
   }
 }
