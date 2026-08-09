@@ -1,6 +1,7 @@
 import express, { Application } from 'express'
 import cors from 'cors'
 import { createEvidenceRouter } from './routes/evidence.routes'
+import { createCaseRouter } from './routes/case.routes'
 import { errorHandler } from './middleware/error-handler'
 
 export function createApp(): Application {
@@ -16,7 +17,8 @@ export function createApp(): Application {
     res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() })
   })
 
-  // Evidence API routes
+  // API routes
+  app.use('/api/cases', createCaseRouter())
   app.use('/api/evidence', createEvidenceRouter())
 
   // Global error handler

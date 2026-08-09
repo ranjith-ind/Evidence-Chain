@@ -1,17 +1,24 @@
 import { Request, Response, NextFunction } from 'express'
 import { EvidenceService } from '../services/evidence.service'
+import { DatabaseEvidenceService } from '../services/database-evidence.service'
 import { AppError } from '../middleware/error-handler'
 
 export class EvidenceController {
   private evidenceService: EvidenceService
+  private dbService: DatabaseEvidenceService
 
-  constructor(evidenceService = new EvidenceService()) {
+  constructor(
+    evidenceService = new EvidenceService(),
+    dbService = new DatabaseEvidenceService(),
+  ) {
     this.evidenceService = evidenceService
+    this.dbService = dbService
   }
 
   /**
    * POST /api/evidence/prepare
-   * Accepts evidence file + caseId. Returns SHA-256, IPFS CID, and generated evidenceId.
+   * Requires existing Case in PostgreSQL. Returns 404 CASE_NOT_FOUND if Case missing.
+   * Computes SHA-256, uploads to IPFS, inserts Evidence row with PREPARED status.
    */
   public prepare = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -24,11 +31,14 @@ export class EvidenceController {
         throw new AppError('Missing required parameter: caseId', 400)
       }
 
+      const uploaderAddress = req.body.uploaderAddress || req.headers['x-wallet-address'] as string
+
       const result = await this.evidenceService.prepareEvidence(
         req.file.buffer,
         caseId.trim(),
         req.file.originalname || 'evidence.bin',
         req.file.mimetype || 'application/octet-stream',
+        uploaderAddress,
       )
 
       res.status(201).json({
@@ -40,15 +50,22 @@ export class EvidenceController {
         fileSize: result.fileSize,
         mimeType: result.mimeType,
         status: result.status,
+        createdAt: result.createdAt,
       })
-    } catch (err) {
-      next(err)
+    } catch (err: any) {
+      if (err.message && err.message.includes('CASE_NOT_FOUND')) {
+        next(new AppError(err.message, 404))
+      } else {
+        next(err)
+      }
     }
   }
 
   /**
    * POST /api/evidence/register
    * Accepts EXACTLY { evidenceId: string }. Rejects unknown/additional fields with HTTP 400.
+   * Reads trusted hash/CID from PostgreSQL. Submits registerEvidence transaction to Algorand.
+   * Updates PostgreSQL status to REGISTERED on success; remains PREPARED on failure.
    */
   public register = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -82,7 +99,7 @@ export class EvidenceController {
         alreadyRegistered: result.alreadyRegistered || false,
       })
     } catch (err: any) {
-      if (err.message && err.message.includes('not found for evidenceId')) {
+      if (err.statusCode === 404 || (err.message && err.message.includes('not found for evidenceId'))) {
         next(new AppError(err.message, 404))
       } else {
         next(err)
@@ -93,6 +110,7 @@ export class EvidenceController {
   /**
    * POST /api/evidence/verify
    * Candidate file + evidenceId → SHA-256 → Read on-chain hash → Return AUTHENTIC or TAMPERED.
+   * Persists verification result in PostgreSQL verification_records.
    * Read-only and IPFS-free.
    */
   public verify = async (req: Request, res: Response, next: NextFunction) => {
@@ -106,9 +124,12 @@ export class EvidenceController {
         throw new AppError('Missing required parameter: evidenceId', 400)
       }
 
+      const verifierAddress = req.body.verifierAddress || req.headers['x-wallet-address'] as string
+
       const result = await this.evidenceService.verifyEvidence(
         evidenceId.trim(),
         req.file.buffer,
+        verifierAddress,
       )
 
       res.status(200).json({
@@ -122,7 +143,7 @@ export class EvidenceController {
         onChainStatus: result.onChainStatus,
       })
     } catch (err: any) {
-      if (err.message && err.message.includes('not found on Algorand')) {
+      if (err.statusCode === 404 || (err.message && err.message.includes('not found on Algorand'))) {
         next(new AppError(err.message, 404))
       } else {
         next(err)
@@ -132,7 +153,7 @@ export class EvidenceController {
 
   /**
    * GET /api/evidence/:evidenceId
-   * Fetch registered evidence record directly from Algorand.
+   * Reads authoritative blockchain record from Algorand and merges with PostgreSQL application metadata.
    */
   public getOnChain = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -141,23 +162,62 @@ export class EvidenceController {
         throw new AppError('Missing evidenceId parameter', 400)
       }
 
-      const record = await this.evidenceService['registryService'].getEvidence(evidenceId.trim())
-      if (!record) {
-        throw new AppError(`Evidence record ${evidenceId} not found on-chain`, 404)
+      const trimmedId = evidenceId.trim()
+
+      // 1. Fetch PostgreSQL application metadata
+      const dbRecord = await this.dbService.getEvidenceByEvidenceId(trimmedId)
+
+      // 2. Fetch Authoritative Algorand Smart Contract Record
+      let blockchainRecord: any = null
+      try {
+        blockchainRecord = await this.evidenceService['registryService'].getEvidence(trimmedId)
+      } catch {
+        // Not on-chain yet or read error
+      }
+
+      if (!dbRecord && !blockchainRecord) {
+        throw new AppError(`Evidence record '${trimmedId}' not found`, 404)
       }
 
       res.status(200).json({
-        evidenceId: record.evidenceId,
-        caseId: record.caseId,
-        evidenceHash: record.evidenceHash,
-        ipfsCid: record.ipfsCid,
-        uploader: record.uploader,
-        createdAt: record.createdAt.toString(),
-        status: record.status,
-        currentCustodian: record.currentCustodian,
+        evidenceId: trimmedId,
+        caseId: dbRecord?.case?.caseNumber || blockchainRecord?.caseId,
+        status: dbRecord?.status || blockchainRecord?.status,
+        // Authoritative Blockchain Truth
+        blockchain: blockchainRecord
+          ? {
+              evidenceId: blockchainRecord.evidenceId,
+              caseId: blockchainRecord.caseId,
+              evidenceHash: blockchainRecord.evidenceHash,
+              ipfsCid: blockchainRecord.ipfsCid,
+              uploader: blockchainRecord.uploader,
+              currentCustodian: blockchainRecord.currentCustodian,
+              createdAt: blockchainRecord.createdAt.toString(),
+              status: blockchainRecord.status,
+            }
+          : null,
+        // PostgreSQL Application Metadata
+        application: dbRecord
+          ? {
+              id: dbRecord.id,
+              fileName: dbRecord.fileName,
+              mimeType: dbRecord.mimeType,
+              fileSize: dbRecord.fileSize,
+              sha256Hash: dbRecord.sha256Hash,
+              ipfsCid: dbRecord.ipfsCid,
+              status: dbRecord.status,
+              uploaderAddress: dbRecord.uploaderAddress,
+              registrationTxId: dbRecord.registrationTxId,
+              registeredAt: dbRecord.registeredAt,
+              createdAt: dbRecord.createdAt,
+              case: dbRecord.case,
+              verifications: dbRecord.verifications,
+              auditLogs: dbRecord.auditLogs,
+            }
+          : null,
       })
     } catch (err: any) {
-      next(new AppError(err.message || 'Evidence record not found', 404))
+      next(err)
     }
   }
 }

@@ -1,0 +1,129 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  ADMIN
+  INVESTIGATOR
+  FORENSIC
+  COURT
+}
+
+enum CaseStatus {
+  OPEN
+  ACTIVE
+  CLOSED
+  ARCHIVED
+}
+
+enum EvidenceStatus {
+  PREPARED
+  REGISTERED
+}
+
+enum VerificationResult {
+  AUTHENTIC
+  TAMPERED
+}
+
+model User {
+  id            String   @id @default(uuid())
+  walletAddress String   @unique
+  role          UserRole @default(INVESTIGATOR)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  cases         Case[]
+  evidence      Evidence[]
+
+  @@map("users")
+}
+
+model Case {
+  id          String     @id @default(uuid())
+  caseNumber  String     @unique
+  title       String
+  description String?
+  createdBy   String
+  status      CaseStatus @default(OPEN)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  creator     User       @relation(fields: [createdBy], references: [id])
+  evidence    Evidence[]
+
+  @@index([caseNumber])
+  @@index([createdBy])
+  @@index([status])
+  @@map("cases")
+}
+
+model Evidence {
+  id               String         @id @default(uuid())
+  evidenceId       String         @unique
+  caseId           String
+  fileName         String
+  mimeType         String
+  fileSize         Int
+  sha256Hash       String
+  ipfsCid          String
+  status           EvidenceStatus @default(PREPARED)
+  uploaderAddress  String
+  uploaderUserId   String?
+  registrationTxId String?
+  createdAt        DateTime       @default(now())
+  registeredAt     DateTime?
+  updatedAt        DateTime       @updatedAt
+
+  case             Case           @relation(fields: [caseId], references: [id])
+  uploaderUser     User?          @relation(fields: [uploaderUserId], references: [id])
+  verifications    VerificationRecord[]
+  auditLogs        AuditLog[]
+
+  @@index([evidenceId])
+  @@index([caseId])
+  @@index([sha256Hash])
+  @@index([ipfsCid])
+  @@index([status])
+  @@index([uploaderAddress])
+  @@index([createdAt])
+  @@map("evidence")
+}
+
+model VerificationRecord {
+  id              String             @id @default(uuid())
+  evidenceId      String
+  calculatedHash  String
+  registeredHash  String
+  result          VerificationResult
+  verifiedAt      DateTime           @default(now())
+  verifierAddress String?
+  requestSource   String?
+
+  evidence        Evidence           @relation(fields: [evidenceId], references: [evidenceId])
+
+  @@index([evidenceId])
+  @@index([verifiedAt])
+  @@map("verification_records")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  evidenceId   String?
+  action       String
+  actorAddress String
+  timestamp    DateTime @default(now())
+  metadata     Json?
+
+  evidence     Evidence? @relation(fields: [evidenceId], references: [evidenceId])
+
+  @@index([evidenceId])
+  @@index([actorAddress])
+  @@index([timestamp])
+  @@map("audit_logs")
+}

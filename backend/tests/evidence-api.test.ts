@@ -33,9 +33,14 @@ async function runEvidenceApiTests() {
   // --- Test 2: Prepare Evidence ---
   let preparedEvidenceId = ''
   const testFileBuffer = Buffer.from('Official Evidence File Bytes 2026 - Case Alpha')
-  const testCaseId = 'CASE-API-2026'
+  const testCaseId = `CASE-API-${Date.now()}`
 
   try {
+    // Create case first (Phase 5 requirement)
+    await request(app)
+      .post('/api/cases')
+      .send({ caseNumber: testCaseId, title: 'API Integration Test Case' })
+
     const res = await request(app)
       .post('/api/evidence/prepare')
       .field('caseId', testCaseId)
