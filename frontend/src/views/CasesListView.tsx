@@ -1,82 +1,122 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCases } from '../hooks/useEvidenceChain'
-import { StatusBadge } from '../components/common/StatusBadge'
-import { FolderKanban, PlusCircle, ArrowRight } from 'lucide-react'
+import { StatusBadge } from '../components/data-display/StatusBadge'
+import { FolderKanban, Search, PlusCircle, ArrowRight } from 'lucide-react'
 
 export const CasesListView: React.FC = () => {
   const { data: cases, isLoading, error } = useCases()
+  const [searchTerm, setSearchTerm] = useState('')
+
+  const filteredCases = cases
+    ? cases.filter(
+        (c) =>
+          c.caseNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          c.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (c.description && c.description.toLowerCase().includes(searchTerm.toLowerCase())),
+      )
+    : []
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col gap-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-6 rounded-2xl">
+    <div className="flex flex-col gap-6 max-w-7xl mx-auto font-sans">
+      {/* Header Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Cases Explorer</h1>
-          <p className="text-xs text-gray-400 mt-1">Legal & forensic investigation case registry</p>
+          <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+            <FolderKanban className="w-5 h-5 text-sky-400" />
+            <span>Investigation Cases Explorer</span>
+          </h1>
+          <p className="text-xs text-slate-400 mt-1">Registry of open and historical forensic investigation cases</p>
         </div>
-        <Link
-          to="/cases/new"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all shadow-md shadow-cyan-500/20"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span>Create New Case</span>
-        </Link>
-      </div>
 
-      {/* Content */}
-      {isLoading ? (
-        <div className="glass-panel p-12 text-center text-xs text-gray-400">Loading cases from PostgreSQL...</div>
-      ) : error ? (
-        <div className="glass-panel p-12 text-center text-xs text-rose-400">
-          Failed to load cases: {(error as any).message}
-        </div>
-      ) : !cases || cases.length === 0 ? (
-        <div className="glass-panel p-12 text-center flex flex-col items-center gap-3 rounded-2xl">
-          <FolderKanban className="w-12 h-12 text-gray-600" />
-          <p className="text-base font-semibold text-gray-300">No Cases Found</p>
-          <p className="text-xs text-gray-500 max-w-md">
-            Create an investigation case to organize uploaded digital evidence records.
-          </p>
+        <div className="flex items-center gap-3">
+          <div className="relative w-64">
+            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Filter by Case ID or title..."
+              className="w-full bg-slate-900 border border-slate-800 rounded pl-8 pr-3 py-1.5 font-mono text-xs text-slate-200 focus:outline-none focus:border-sky-500/60"
+            />
+          </div>
+
           <Link
             to="/cases/new"
-            className="mt-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+            className="px-3.5 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm"
           >
-            Create Case
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>New Case</span>
           </Link>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {cases.map((c) => (
-            <Link
-              key={c.id}
-              to={`/cases/${c.id}`}
-              className="glass-card p-6 rounded-2xl flex flex-col justify-between gap-4 hover:border-cyan-500/40 transition-all group"
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded border border-cyan-800/40">
-                    {c.caseNumber}
-                  </span>
-                  <StatusBadge status={c.status} />
-                </div>
-                <h3 className="font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
-                  {c.title}
-                </h3>
-                {c.description && <p className="text-xs text-gray-400 line-clamp-2">{c.description}</p>}
-              </div>
+      </div>
 
-              <div className="pt-4 border-t border-gray-800/80 flex items-center justify-between text-xs text-gray-400">
-                <span className="font-mono">{c.evidence?.length ?? 0} Evidence Items</span>
-                <span className="group-hover:text-cyan-400 flex items-center gap-1 font-semibold">
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
+      {/* Investigation Table */}
+      <div className="forensic-panel">
+        <div className="forensic-panel-header">
+          <span>Case Registry ({filteredCases.length} Records)</span>
         </div>
-      )}
+
+        {isLoading ? (
+          <div className="p-8 text-center text-xs text-slate-400 font-mono">Loading cases from PostgreSQL...</div>
+        ) : error ? (
+          <div className="p-8 text-center text-xs text-rose-400 font-mono">
+            Failed to query cases: {(error as any).message}
+          </div>
+        ) : filteredCases.length === 0 ? (
+          <div className="p-12 text-center flex flex-col items-center gap-3">
+            <FolderKanban className="w-8 h-8 text-slate-600" />
+            <p className="text-xs text-slate-400">No matching investigation cases found.</p>
+            <Link to="/cases/new" className="text-xs text-sky-400 hover:underline font-mono">
+              + Create Case Record
+            </Link>
+          </div>
+        ) : (
+          <table className="forensic-table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Title / Description</th>
+                <th>Creator Identity</th>
+                <th>Evidence Items</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredCases.map((c) => (
+                <tr key={c.id}>
+                  <td className="font-mono font-bold text-sky-400">{c.caseNumber}</td>
+                  <td>
+                    <div className="flex flex-col">
+                      <span className="font-medium text-white">{c.title}</span>
+                      {c.description && <span className="text-[11px] text-slate-400 truncate max-w-sm">{c.description}</span>}
+                    </div>
+                  </td>
+                  <td className="font-mono text-slate-400 text-[11px]">DEV_INVESTIGATOR</td>
+                  <td className="font-mono text-slate-300">{c.evidence?.length ?? 0} Assets</td>
+                  <td>
+                    <StatusBadge status={c.status} />
+                  </td>
+                  <td className="font-mono text-[11px] text-slate-400">
+                    {new Date(c.createdAt).toLocaleDateString()}
+                  </td>
+                  <td>
+                    <Link
+                      to={`/cases/${c.id}`}
+                      className="text-xs text-sky-400 hover:underline font-mono inline-flex items-center gap-1"
+                    >
+                      <span>Inspect</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </div>
   )
 }

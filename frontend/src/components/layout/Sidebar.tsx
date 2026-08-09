@@ -1,0 +1,122 @@
+import React from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import {
+  Shield,
+  LayoutDashboard,
+  FolderKanban,
+  FileSearch,
+  UploadCloud,
+  FileCheck2,
+  Cpu,
+  Database,
+  HardDrive,
+  UserCheck,
+} from 'lucide-react'
+
+export const Sidebar: React.FC = () => {
+  const location = useLocation()
+
+  const navItems = [
+    { label: 'Operations Center', path: '/dashboard', icon: LayoutDashboard },
+    { label: 'Cases Explorer', path: '/cases', icon: FolderKanban },
+    { label: 'Evidence Index', path: '/evidence/explorer', icon: FileSearch },
+    { label: 'Evidence Intake', path: '/evidence/upload', icon: UploadCloud },
+    { label: 'Hash Verification', path: '/evidence/verify', icon: FileCheck2 },
+  ]
+
+  return (
+    <aside className="w-64 bg-ec-gradient text-slate-100 flex flex-col justify-between shrink-0 select-none shadow-xl border-r border-ec-navy/60">
+      {/* Brand Header */}
+      <div className="p-4 border-b border-ec-navy/50 bg-ec-deepNavy/40 backdrop-blur flex flex-col gap-2">
+        <Link to="/dashboard" className="flex items-center gap-2.5">
+          <div className="p-2 rounded bg-ec-teal/20 border border-ec-tealSlate/40 text-white shadow-sm">
+            <Shield className="w-5 h-5 text-ec-light" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bold tracking-tight text-white text-base font-sans">
+              EvidenceChain
+            </span>
+            <span className="text-[9px] font-mono text-ec-light/80 uppercase tracking-widest">
+              DIGITAL EVIDENCE INTEGRITY
+            </span>
+          </div>
+        </Link>
+      </div>
+
+      {/* Navigation Links */}
+      <div className="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto bg-ec-deepNavy/60 backdrop-blur-sm">
+        <div className="flex flex-col gap-1">
+          <span className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-ec-tealSlate mb-1">
+            Investigation Command
+          </span>
+          {navItems.map((item) => {
+            const Icon = item.icon
+            const isActive =
+              location.pathname === item.path ||
+              (item.path !== '/dashboard' && location.pathname.startsWith(item.path))
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-ec-navy/80 text-white font-semibold border-l-2 border-ec-tealSlate shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-ec-navy/40'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-ec-light' : 'text-ec-tealSlate'}`} />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </div>
+
+        {/* PPT System Status Telemetry */}
+        <div className="flex flex-col gap-2 pt-4 border-t border-ec-navy/60 px-1">
+          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ec-tealSlate">
+            System Telemetry
+          </span>
+
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-200 p-2 rounded bg-ec-navySecondary/90 border border-ec-navy/60">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ec-tealSlate animate-pulse" />
+              <Cpu className="w-3.5 h-3.5 text-ec-tealSlate" />
+              <span>Algorand</span>
+            </div>
+            <span className="text-white font-bold">App #1027</span>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-200 p-2 rounded bg-ec-navySecondary/90 border border-ec-navy/60">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ec-tealSlate" />
+              <HardDrive className="w-3.5 h-3.5 text-ec-tealSlate" />
+              <span>IPFS Storage</span>
+            </div>
+            <span className="text-ec-light font-semibold">Available</span>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-200 p-2 rounded bg-ec-navySecondary/90 border border-ec-navy/60">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ec-tealSlate" />
+              <Database className="w-3.5 h-3.5 text-ec-tealSlate" />
+              <span>PostgreSQL DB</span>
+            </div>
+            <span className="text-ec-light font-semibold">Connected</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Identity Footer */}
+      <div className="p-3 border-t border-ec-navy/60 bg-ec-deepNavy/80 flex items-center justify-between text-xs font-mono">
+        <div className="flex items-center gap-2 text-slate-300">
+          <UserCheck className="w-3.5 h-3.5 text-ec-tealSlate" />
+          <span className="truncate max-w-[120px]" title="DEV_INVESTIGATOR">
+            DEV_INVESTIGATOR
+          </span>
+        </div>
+        <span className="w-2 h-2 rounded-full bg-emerald-400" title="System Ready" />
+      </div>
+    </aside>
+  )
+}

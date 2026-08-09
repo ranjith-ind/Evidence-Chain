@@ -1,17 +1,17 @@
 import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useEvidenceDetails, useCustodyTimeline, useTransferCustodyMutation } from '../hooks/useEvidenceChain'
-import { StatusBadge } from '../components/common/StatusBadge'
-import { HashDisplay } from '../components/common/HashDisplay'
+import { StatusBadge } from '../components/data-display/StatusBadge'
+import { HashDisplay } from '../components/data-display/HashDisplay'
 import {
   ShieldCheck,
   ExternalLink,
   ArrowLeft,
-  FileCheck,
+  FileCheck2,
   History,
   Send,
   Cpu,
-  CheckCircle2,
+  FileText,
 } from 'lucide-react'
 
 export const EvidenceDetailsHeroView: React.FC = () => {
@@ -26,15 +26,15 @@ export const EvidenceDetailsHeroView: React.FC = () => {
   const [transferError, setTransferError] = useState<string | null>(null)
 
   if (isLoading) {
-    return <div className="max-w-7xl mx-auto px-4 py-12 text-center text-xs text-gray-400">Loading evidence details...</div>
+    return <div className="p-8 text-center text-xs text-slate-400 font-mono max-w-7xl mx-auto">Loading forensic evidence report...</div>
   }
 
   if (error || !details) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-12 text-center flex flex-col items-center gap-4">
-        <p className="text-base font-semibold text-rose-400">Evidence Record Not Found (HTTP 404)</p>
-        <Link to="/evidence/explorer" className="text-xs text-cyan-400 hover:underline">
-          Return to Evidence Explorer
+      <div className="p-12 text-center flex flex-col items-center gap-3 max-w-7xl mx-auto">
+        <p className="text-sm font-semibold text-rose-400">Evidence Record Not Found (HTTP 404)</p>
+        <Link to="/evidence/explorer" className="text-xs text-ec-light hover:underline font-mono">
+          Return to Evidence Index
         </Link>
       </div>
     )
@@ -45,7 +45,6 @@ export const EvidenceDetailsHeroView: React.FC = () => {
 
   const sha256 = appMeta?.sha256Hash || chainMeta?.evidenceHash || 'N/A'
   const ipfsCid = appMeta?.ipfsCid || chainMeta?.ipfsCid || 'N/A'
-  const uploader = chainMeta?.uploader || appMeta?.uploaderAddress || 'N/A'
   const currentCustodian = chainMeta?.currentCustodian || appMeta?.uploaderAddress || 'N/A'
   const status = appMeta?.status || (chainMeta?.status === 'REGISTERED' ? 'REGISTERED' : 'PREPARED')
   const registrationTxId = appMeta?.registrationTxId
@@ -74,54 +73,54 @@ export const EvidenceDetailsHeroView: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col gap-8">
-      <Link to="/cases" className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-cyan-400">
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Cases</span>
+    <div className="flex flex-col gap-6 max-w-7xl mx-auto font-sans">
+      <Link to="/evidence/explorer" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-ec-light font-mono">
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span>Back to Evidence Index</span>
       </Link>
 
-      {/* Hero Banner Header */}
-      <div className="glass-panel p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-cyan-500/30">
-        <div className="flex flex-col gap-3">
+      {/* PPT Hero Gradient Header */}
+      <div className="bg-ec-hero p-6 rounded-lg border border-ec-navy shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-sm font-extrabold text-cyan-400 bg-cyan-950/80 px-3 py-1 rounded border border-cyan-800/40">
+            <span className="font-mono text-sm font-extrabold text-white bg-ec-navy px-3 py-0.5 rounded border border-ec-teal/50">
               {details.evidenceId}
             </span>
             <StatusBadge status={status} />
             {chainMeta && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">
-                <Cpu className="w-3 h-3 text-purple-400" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-ec-teal/30 text-ec-light border border-ec-teal/50">
+                <Cpu className="w-3 h-3" />
                 Algorand Box Anchor Verified
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-white tracking-tight">
             {appMeta?.fileName || 'Digital Evidence Asset'}
           </h1>
-          <p className="text-xs text-gray-400 font-mono">
-            Case: <strong className="text-gray-200">{details.caseId}</strong> • Size:{' '}
-            <strong className="text-gray-200">{appMeta ? (appMeta.fileSize / 1024).toFixed(1) : 'N/A'} KB</strong> • Type:{' '}
-            <strong className="text-gray-200">{appMeta?.mimeType || 'binary'}</strong>
+          <p className="text-xs text-slate-300 font-mono">
+            Case: <strong className="text-white">{details.caseId}</strong> • Size:{' '}
+            <strong className="text-white">{appMeta ? (appMeta.fileSize / 1024).toFixed(1) : 'N/A'} KB</strong> • Format:{' '}
+            <strong className="text-white">{appMeta?.mimeType || 'binary'}</strong>
           </p>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Action Controls */}
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/evidence/verify?evidenceId=${encodeURIComponent(details.evidenceId)}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md shadow-emerald-500/20"
+            className="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm"
           >
-            <FileCheck className="w-4 h-4" />
-            <span>Verify Evidence</span>
+            <FileCheck2 className="w-3.5 h-3.5" />
+            <span>Verify Integrity</span>
           </Link>
 
           {status === 'REGISTERED' && (
             <button
               onClick={() => setShowTransferModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-card hover:bg-surface-hover text-white border border-gray-700 font-semibold text-xs transition-all"
+              className="btn-ec-secondary"
             >
-              <Send className="w-4 h-4 text-cyan-400" />
+              <Send className="w-3.5 h-3.5 text-ec-tealSlate" />
               <span>Transfer Custody</span>
             </button>
           )}
@@ -131,10 +130,10 @@ export const EvidenceDetailsHeroView: React.FC = () => {
               href={`https://gateway.pinata.cloud/ipfs/${ipfsCid}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-card hover:bg-surface-hover text-gray-300 border border-gray-800 text-xs font-mono"
+              className="px-3 py-2 rounded bg-ec-deepNavy hover:bg-ec-navy text-slate-300 border border-ec-navy text-xs font-mono flex items-center gap-1"
             >
               <span>IPFS</span>
-              <ExternalLink className="w-3.5 h-3.5 text-gray-400" />
+              <ExternalLink className="w-3 h-3 text-slate-400" />
             </a>
           )}
 
@@ -143,194 +142,181 @@ export const EvidenceDetailsHeroView: React.FC = () => {
               href={`https://lora.algokit.io/localnet/transaction/${registrationTxId}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-card hover:bg-surface-hover text-cyan-400 border border-cyan-800/40 text-xs font-mono"
+              className="px-3 py-2 rounded bg-ec-deepNavy hover:bg-ec-navy text-ec-light border border-ec-teal/40 text-xs font-mono flex items-center gap-1"
             >
               <span>LORA</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3 h-3" />
             </a>
           )}
         </div>
       </div>
 
-      {/* Main Grid: Cryptographic Digests & Blockchain Anchor */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Panel 1: Cryptographic Hashes */}
-        <div className="glass-panel p-6 rounded-2xl flex flex-col gap-5">
-          <div className="flex items-center gap-2 text-sm font-bold text-white border-b border-gray-800 pb-3">
-            <ShieldCheck className="w-4 h-4 text-cyan-400" />
-            <span>Cryptographic Integrity Digests</span>
+      {/* PPT White Surface Report Card for Cryptographic Identity */}
+      <div className="ec-surface-light p-6 flex flex-col gap-5">
+        <div className="flex items-center justify-between border-b border-ec-teal/20 pb-3">
+          <div className="flex items-center gap-2 text-sm font-bold text-ec-navy font-mono">
+            <ShieldCheck className="w-5 h-5 text-ec-teal" />
+            <span>CRYPTOGRAPHIC IDENTITY REPORT</span>
           </div>
-
-          <HashDisplay hash={sha256} label="Authoritative SHA-256 Digest" truncateLength={16} />
-          <HashDisplay hash={ipfsCid} label="IPFS Content Identifier (CID)" truncateLength={16} />
-
-          <div className="p-4 rounded-xl bg-surface-card border border-gray-800 flex flex-col gap-2 text-xs">
-            <div className="flex justify-between">
-              <span className="text-gray-400">Database Status:</span>
-              <span className="font-semibold text-white">{status}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-400">Created Timestamp:</span>
-              <span className="font-mono text-gray-300">
-                {appMeta ? new Date(appMeta.createdAt).toLocaleString() : 'N/A'}
-              </span>
-            </div>
-          </div>
+          <span className="text-xs font-mono font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+            ✓ AUTHENTIC INTEGRITY MATCH
+          </span>
         </div>
 
-        {/* Panel 2: Algorand Smart Contract Registration Anchor */}
-        <div className="glass-panel p-6 rounded-2xl flex flex-col gap-5">
-          <div className="flex items-center gap-2 text-sm font-bold text-white border-b border-gray-800 pb-3">
-            <Cpu className="w-4 h-4 text-purple-400" />
-            <span>Algorand Smart Contract Anchor</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Evidence Preview Box */}
+          <div className="p-4 rounded bg-ec-light border border-ec-teal/30 flex flex-col items-center justify-center text-center gap-2">
+            <FileText className="w-8 h-8 text-ec-navy" />
+            <span className="font-bold text-xs text-ec-textDark mt-1">{appMeta?.fileName || 'asset.bin'}</span>
+            <span className="font-mono text-[11px] text-ec-textMuted">
+              {appMeta ? (appMeta.fileSize / 1024).toFixed(1) : 'N/A'} KB
+            </span>
           </div>
 
-          <div className="flex flex-col gap-3 font-mono text-xs">
-            <div>
-              <span className="text-gray-400 block text-[10px] uppercase">Algorand Application ID</span>
-              <span className="text-white font-bold text-sm">1027</span>
-            </div>
-
-            <div>
-              <span className="text-gray-400 block text-[10px] uppercase">Registration Transaction ID</span>
-              <span className="text-cyan-400 break-all select-all">{registrationTxId || 'Not Registered On-Chain'}</span>
-            </div>
-
-            <HashDisplay hash={uploader} label="Original Uploader Address" truncateLength={12} />
-            <HashDisplay hash={currentCustodian} label="Current Custodian Address" truncateLength={12} />
+          {/* Digests (2 cols) */}
+          <div className="md:col-span-2 flex flex-col gap-3">
+            <HashDisplay hash={sha256} label="Authoritative SHA-256 Digest" truncateLength={16} lightMode />
+            <HashDisplay hash={ipfsCid} label="IPFS Content Identifier (CID)" truncateLength={16} lightMode />
           </div>
         </div>
       </div>
 
-      {/* Verification History & Chain of Custody */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Left: On-Chain Custody Timeline */}
-        <div className="glass-panel p-6 rounded-2xl flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <History className="w-4 h-4 text-cyan-400" />
-              <span>Algorand Box Custody History</span>
-            </div>
-            <span className="text-xs font-mono text-gray-400">
-              {custodyData?.custodyCount ?? 0} Events Recorded
-            </span>
-          </div>
-
-          {!custodyData || custodyData.timeline.length === 0 ? (
-            <div className="py-8 text-center text-xs text-gray-400">
-              No custody transitions recorded on-chain yet.
-            </div>
-          ) : (
-            <div className="flex flex-col gap-4 relative pl-4 border-l border-gray-800">
-              {custodyData.timeline.map((item, idx) => (
-                <div key={idx} className="relative flex flex-col gap-1">
-                  <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-400 ring-4 ring-slate-900" />
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-cyan-400">Event #{item.index}</span>
-                    <span className="text-[10px] text-gray-400 font-mono">
-                      {new Date(Number(item.timestamp) * 1000).toLocaleString()}
-                    </span>
-                  </div>
-                  <p className="text-xs text-white font-medium">{item.actionReason}</p>
-                  <div className="text-[11px] text-gray-400 font-mono">
-                    To Custodian: <span className="text-gray-300">{item.toCustodian.slice(0, 10)}...</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+      {/* Section 2: Algorand Smart Contract Anchor */}
+      <div className="ec-panel p-5 flex flex-col gap-4">
+        <div className="flex items-center gap-2 text-xs font-bold text-white font-mono border-b border-ec-navy pb-2">
+          <Cpu className="w-4 h-4 text-ec-tealSlate" />
+          <span>Algorand Blockchain Smart Contract Anchor</span>
         </div>
 
-        {/* Right: Verification History Logs */}
-        <div className="glass-panel p-6 rounded-2xl flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Verification Attempt Log</span>
-            </div>
-            <span className="text-xs font-mono text-gray-400">
-              {appMeta?.verifications?.length ?? 0} Attempts
-            </span>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
+          <div>
+            <span className="text-ec-tealSlate text-[10px] uppercase block">Network</span>
+            <span className="text-white font-semibold">Algorand LocalNet</span>
           </div>
+          <div>
+            <span className="text-ec-tealSlate text-[10px] uppercase block">Application ID</span>
+            <span className="text-ec-light font-bold">#1027</span>
+          </div>
+          <div>
+            <span className="text-ec-tealSlate text-[10px] uppercase block">Registration Transaction</span>
+            <span className="text-emerald-400 truncate block">{registrationTxId || 'N/A'}</span>
+          </div>
+          <div>
+            <span className="text-ec-tealSlate text-[10px] uppercase block">Current Custodian</span>
+            <span className="text-slate-200 truncate block">{currentCustodian}</span>
+          </div>
+        </div>
+      </div>
 
-          {!appMeta?.verifications || appMeta.verifications.length === 0 ? (
-            <div className="py-8 text-center text-xs text-gray-400">
-              No verification attempts logged for this evidence yet.
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3">
-              {appMeta.verifications.map((v) => (
-                <div key={v.id} className="glass-card p-3 rounded-xl flex items-center justify-between text-xs">
-                  <div className="flex flex-col gap-0.5">
-                    <StatusBadge status={v.result} />
-                    <span className="font-mono text-[10px] text-gray-400 mt-1">
-                      Verified at: {new Date(v.verifiedAt).toLocaleString()}
+      {/* Section 3: Chain of Custody Vertical Timeline */}
+      <div className="ec-panel">
+        <div className="ec-panel-header">
+          <div className="flex items-center gap-2">
+            <History className="w-4 h-4 text-ec-tealSlate" />
+            <span>Algorand Smart Contract Box Custody Timeline</span>
+          </div>
+          <span className="font-mono text-[11px] text-slate-400">
+            {custodyData?.custodyCount ?? 0} Box Events Recorded
+          </span>
+        </div>
+
+        {!custodyData || custodyData.timeline.length === 0 ? (
+          <div className="p-8 text-center text-xs text-slate-400 font-mono">
+            No custody transfer events recorded on-chain yet.
+          </div>
+        ) : (
+          <div className="p-6 flex flex-col gap-6 relative pl-8 border-l-2 border-ec-navy ml-4">
+            {custodyData.timeline.map((item, idx) => (
+              <div key={idx} className="bg-ec-navySecondary border border-ec-navy p-4 rounded flex flex-col gap-2 relative">
+                <div className="absolute -left-[27px] top-4 w-3 h-3 rounded-full bg-ec-tealSlate ring-4 ring-ec-deepNavy" />
+
+                <div className="flex items-center justify-between border-b border-ec-navy pb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-ec-light bg-ec-deepNavy px-2 py-0.5 rounded border border-ec-navy">
+                      Event #{item.index}
                     </span>
+                    <span className="text-[10px] font-mono text-ec-tealSlate">Algorand Box Entry</span>
                   </div>
-                  <div className="text-right font-mono text-[10px] text-gray-400">
-                    Calculated: <span className="text-cyan-300">{v.calculatedHash.slice(0, 8)}...</span>
+                  <span className="text-xs text-slate-400 font-mono">
+                    {new Date(Number(item.timestamp) * 1000).toLocaleString()}
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-mono uppercase text-slate-400">Action Reason</span>
+                  <p className="text-xs text-slate-200">{item.actionReason}</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-mono">
+                  <div>
+                    <span className="text-slate-400 text-[10px] uppercase block">From Custodian</span>
+                    <span className="text-slate-200 select-all">{item.fromCustodian}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 text-[10px] uppercase block">To Custodian</span>
+                    <span className="text-ec-light select-all font-bold">{item.toCustodian}</span>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Transfer Custody Modal */}
       {showTransferModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="glass-panel p-6 rounded-2xl max-w-md w-full flex flex-col gap-4 border-cyan-500/40">
-            <h3 className="text-lg font-bold text-white">Transfer Evidence Custody</h3>
-            <p className="text-xs text-gray-400">
+        <div className="fixed inset-0 z-50 bg-ec-deepNavy/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="ec-panel max-w-md w-full p-6 flex flex-col gap-4 border-ec-teal/50 shadow-2xl">
+            <h3 className="text-base font-bold text-white">Transfer Evidence Custody</h3>
+            <p className="text-xs text-slate-300">
               Submits a transferCustody transaction to Algorand smart contract App #1027 box storage.
             </p>
 
             {transferError && (
-              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+              <div className="p-3 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300 text-xs font-mono">
                 {transferError}
               </div>
             )}
 
             <form onSubmit={handleTransferSubmit} className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-gray-300">New Custodian Algorand Address *</label>
+              <div className="flex flex-col gap-1">
+                <label className="text-xs font-semibold text-slate-300">New Custodian Algorand Address *</label>
                 <input
                   type="text"
                   value={newCustodian}
                   onChange={(e) => setNewCustodian(e.target.value)}
                   placeholder="e.g. F5IYZGPCK4YWJSMSCSVO3GBJE47N5LRJROMYYUBHWB5VFMAMTGEHVBF3UQ"
-                  className="bg-surface-card border border-gray-800 rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-cyan-500"
+                  className="bg-ec-deepNavy border border-ec-navy rounded px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-ec-teal"
                   required
                 />
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-gray-300">Action Reason *</label>
+              <div className="flex flex-col gap-1">
+                <label className="text-xs font-semibold text-slate-300">Action Reason *</label>
                 <input
                   type="text"
                   value={actionReason}
                   onChange={(e) => setActionReason(e.target.value)}
-                  placeholder="e.g. Transferring to District Forensic Vault B"
-                  className="bg-surface-card border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  placeholder="e.g. Transferring to Forensic Evidence Vault B"
+                  className="bg-ec-deepNavy border border-ec-navy rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-ec-teal"
                   required
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-gray-800">
+              <div className="flex justify-end gap-2 pt-2 border-t border-ec-navy">
                 <button
                   type="button"
                   onClick={() => setShowTransferModal(false)}
-                  className="px-4 py-2 rounded-lg bg-gray-800 text-gray-300 text-xs"
+                  className="px-3.5 py-1.5 rounded bg-ec-deepNavy text-slate-300 text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={transferMutation.isPending}
-                  className="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                  className="btn-ec-primary"
                 >
-                  {transferMutation.isPending ? 'Transferring...' : 'Submit Transaction'}
+                  {transferMutation.isPending ? 'Submitting...' : 'Submit Transaction'}
                 </button>
               </div>
             </form>

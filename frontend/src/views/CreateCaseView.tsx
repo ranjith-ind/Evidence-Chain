@@ -34,85 +34,85 @@ export const CreateCaseView: React.FC = () => {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 flex flex-col gap-6">
-      <Link to="/cases" className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-cyan-400">
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Cases</span>
+    <div className="flex flex-col gap-6 max-w-2xl mx-auto font-sans">
+      <Link to="/cases" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-sky-400 font-mono">
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span>Back to Cases Registry</span>
       </Link>
 
-      <div className="glass-panel p-8 rounded-2xl flex flex-col gap-6">
-        <div className="flex items-center gap-3 border-b border-gray-800 pb-4">
-          <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <FolderPlus className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-white">Create Investigation Case</h1>
-            <p className="text-xs text-gray-400">Open a new case record in PostgreSQL to group evidence</p>
+      <div className="forensic-panel">
+        <div className="forensic-panel-header">
+          <div className="flex items-center gap-2">
+            <FolderPlus className="w-4 h-4 text-sky-400" />
+            <span>Open Investigation Case</span>
           </div>
         </div>
 
-        {errorMessage && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-            {errorMessage}
-          </div>
-        )}
+        <div className="p-6 flex flex-col gap-5">
+          <p className="text-xs text-slate-400">
+            Create a new investigation case record in PostgreSQL to group and organize digital evidence assets.
+          </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider">
-              Case Number (Unique) <span className="text-cyan-400">*</span>
-            </label>
-            <input
-              type="text"
-              value={caseNumber}
-              onChange={(e) => setCaseNumber(e.target.value)}
-              className="bg-surface-card border border-gray-800 rounded-xl px-4 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-500"
-              placeholder="e.g. CASE-2026-9042"
-              required
-            />
-          </div>
+          {errorMessage && (
+            <div className="p-3.5 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300 text-xs font-mono">
+              {errorMessage}
+            </div>
+          )}
 
-          <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider">
-              Case Title <span className="text-cyan-400">*</span>
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="bg-surface-card border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
-              placeholder="e.g. Cyber Forensics Server Breach Investigation"
-              required
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-300 font-mono uppercase">
+                Case Number (Unique) *
+              </label>
+              <input
+                type="text"
+                value={caseNumber}
+                onChange={(e) => setCaseNumber(e.target.value)}
+                placeholder="e.g. CASE-2026-9042"
+                className="bg-slate-900 border border-slate-800 rounded px-3 py-2 font-mono text-xs text-white focus:outline-none focus:border-sky-500"
+                required
+              />
+            </div>
 
-          <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider">Description</label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={4}
-              className="bg-surface-card border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
-              placeholder="Add optional investigation notes, incident context, or background..."
-            />
-          </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-300 font-mono uppercase">
+                Case Title / Subject *
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Cyber Forensics Server Intrusion Investigation"
+                className="bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+                required
+              />
+            </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-gray-800">
-            <Link
-              to="/cases"
-              className="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold"
-            >
-              Cancel
-            </Link>
-            <button
-              type="submit"
-              disabled={createMutation.isPending}
-              className="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20"
-            >
-              {createMutation.isPending ? 'Creating Case...' : 'Create Case Record'}
-            </button>
-          </div>
-        </form>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-300 font-mono uppercase">Investigation Notes</label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={4}
+                placeholder="Add optional incident summary, investigation context, or scope..."
+                className="bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+              />
+            </div>
+
+            <div className="pt-3 flex justify-end gap-2 border-t border-slate-800">
+              <Link to="/cases" className="px-3.5 py-1.5 rounded bg-slate-800 text-slate-300 text-xs font-medium">
+                Cancel
+              </Link>
+              <button
+                type="submit"
+                disabled={createMutation.isPending}
+                className="px-4 py-1.5 rounded bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-xs shadow-sm font-mono"
+              >
+                {createMutation.isPending ? 'Creating...' : 'Open Case Record'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   )

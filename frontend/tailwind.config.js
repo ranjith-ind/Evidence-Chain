@@ -7,24 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#090D16',
-        surface: {
-          DEFAULT: '#111827',
-          card: '#161F32',
-          hover: '#1F293D',
-          border: '#1F2937',
-        },
-        brand: {
-          cyan: '#0EA5E9',
-          blue: '#2563EB',
-          emerald: '#10B981',
-          amber: '#F59E0B',
-          crimson: '#EF4444',
+        ec: {
+          navy: '#1A3C5C',
+          deepNavy: '#071226',
+          navySecondary: '#0B1B31',
+          teal: '#3E677B',
+          tealSlate: '#5E858F',
+          light: '#EBF5F9',
+          white: '#FFFFFF',
+          textDark: '#111827',
+          textMuted: '#52606D',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
+      },
+      borderRadius: {
+        DEFAULT: '8px',
+        md: '8px',
+        lg: '10px',
+        xl: '10px',
+      },
+      backgroundImage: {
+        'ec-gradient': 'linear-gradient(135deg, #5E858F 0%, #1A3C5C 50%, #071226 100%)',
+        'ec-hero': 'linear-gradient(135deg, #1A3C5C 0%, #0B1B31 100%)',
+        'ec-card': 'linear-gradient(180deg, #0B1B31 0%, #071226 100%)',
       },
     },
   },

@@ -4,43 +4,82 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ec-navy: #1A3C5C;
+  --ec-deep-navy: #071226;
+  --ec-navy-secondary: #0B1B31;
+  --ec-teal: #3E677B;
+  --ec-teal-slate: #5E858F;
+  --ec-light: #EBF5F9;
+  --ec-white: #FFFFFF;
+  --ec-text-dark: #111827;
+  --ec-text-muted: #52606D;
+}
+
 @layer base {
   body {
-    @apply bg-background text-gray-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen;
+    @apply bg-ec-deepNavy text-slate-100 font-sans antialiased selection:bg-ec-teal/30 selection:text-white min-h-screen text-xs sm:text-sm;
   }
 }
 
-/* Custom Glassmorphism Panels */
-.glass-panel {
-  background: rgba(17, 24, 39, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(31, 41, 55, 0.8);
+/* PPT-Identical Structured Panels */
+.ec-panel {
+  @apply bg-ec-navySecondary border border-ec-navy/60 rounded-lg shadow-sm;
 }
 
-.glass-card {
-  background: rgba(22, 31, 50, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+.ec-panel-header {
+  @apply px-4 py-3 border-b border-ec-navy/60 bg-ec-deepNavy/80 flex items-center justify-between font-semibold text-xs text-white uppercase tracking-wider font-mono;
 }
 
-.glass-card:hover {
-  border-color: rgba(14, 165, 233, 0.3);
-  box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.08);
+/* Light Content Surface (White background with Navy text) */
+.ec-surface-light {
+  @apply bg-white border border-ec-teal/20 text-ec-textDark rounded-lg shadow-md;
+}
+
+/* Dark Content Surface (Navy background) */
+.ec-surface-dark {
+  @apply bg-ec-navySecondary border border-ec-navy/80 text-white rounded-lg;
+}
+
+/* Primary Button (Deep Navy + White text) */
+.btn-ec-primary {
+  @apply px-4 py-2 rounded-lg bg-ec-navy hover:bg-ec-teal text-white font-semibold text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-2;
+}
+
+/* Secondary Button (Teal Border + White/Teal text) */
+.btn-ec-secondary {
+  @apply px-4 py-2 rounded-lg bg-ec-navySecondary border border-ec-teal/60 hover:bg-ec-teal/20 text-ec-light text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2;
+}
+
+/* Table Design System matching PPT */
+.ec-table {
+  @apply w-full text-left border-collapse text-xs;
+}
+
+.ec-table th {
+  @apply px-4 py-2.5 font-mono text-[11px] font-semibold text-ec-tealSlate bg-ec-deepNavy border-b border-ec-navy/60 uppercase tracking-wider select-none;
+}
+
+.ec-table td {
+  @apply px-4 py-3 border-b border-ec-navy/40 text-slate-200 font-normal;
+}
+
+.ec-table tr:hover td {
+  @apply bg-ec-navy/40 text-white;
 }
 
 /* Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090D16;
+  background: #071226;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1F2937;
-  border-radius: 4px;
+  background: #1A3C5C;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #3E677B;
 }
