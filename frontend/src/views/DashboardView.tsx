@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useDashboardStats, useCases } from '../hooks/useEvidenceChain'
 import { EvidenceNetworkGraph } from '../components/visualization/EvidenceNetworkGraph'
+import { EvidenceWorkflow } from '../components/visualization/EvidenceWorkflow'
 import { StatusBadge } from '../components/data-display/StatusBadge'
 import { HashDisplay } from '../components/data-display/HashDisplay'
 import {
@@ -51,6 +52,9 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
+      {/* Animated Evidence Lifecycle Workflow (8-Step Signal Travel) */}
+      <EvidenceWorkflow autoPlay />
+
       {/* LEVEL 1: Evidence Integrity Network Visualization */}
       <EvidenceNetworkGraph />
 
@@ -91,7 +95,7 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* LEVEL 3: Primary Evidence Objects Cards Grid (Top 3 Relevant Assets) */}
+      {/* LEVEL 3: Primary Evidence Objects Cards Grid */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
@@ -177,7 +181,7 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        {/* LEVEL 5: Investigations Selector (Compact Rows) */}
+        {/* LEVEL 5: Investigations Selector */}
         <div className="ec-panel">
           <div className="ec-panel-header">
             <div className="flex items-center gap-2">
