@@ -50,7 +50,7 @@
 }
 
 .gf-panel-header {
-  @apply px-4 py-3 border-b border-gf-border bg-[#181B1E]/80 flex items-center justify-between font-semibold text-xs text-gf-text uppercase tracking-wider font-mono;
+  @apply px-4 py-3 border-b border-[#30353A] bg-[#181B1E]/80 flex items-center justify-between font-semibold text-xs text-[#F7F7F5] uppercase tracking-wider font-mono;
 }
 
 /* Light / Translucent Report Surface */
@@ -63,12 +63,12 @@
 
 /* Primary Button (#181B1E background with #D5D9DC border & #F7F7F5 text) */
 .btn-gf-primary {
-  @apply px-4 py-2 rounded-lg bg-gf-surface hover:bg-gf-border border border-gf-accent/50 text-gf-text font-semibold text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-2;
+  @apply px-4 py-2 rounded-lg bg-[#181B1E] hover:bg-[#30353A] border border-[#D5D9DC]/50 text-[#F7F7F5] font-semibold text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-2;
 }
 
 /* Secondary Button (#111315 background with #30353A border) */
 .btn-gf-secondary {
-  @apply px-4 py-2 rounded-lg bg-gf-bg hover:bg-gf-surface border border-gf-border text-gf-accent text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2;
+  @apply px-4 py-2 rounded-lg bg-[#111315] hover:bg-[#181B1E] border border-[#30353A] text-[#D5D9DC] text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2;
 }
 
 /* Table Design System */
@@ -77,15 +77,15 @@
 }
 
 .gf-table th {
-  @apply px-4 py-2.5 font-mono text-[11px] font-semibold text-gf-muted bg-gf-bg/90 border-b border-gf-border uppercase tracking-wider select-none;
+  @apply px-4 py-2.5 font-mono text-[11px] font-semibold text-[#9CA1A5] bg-[#111315]/90 border-b border-[#30353A] uppercase tracking-wider select-none;
 }
 
 .gf-table td {
-  @apply px-4 py-3 border-b border-gf-border/50 text-slate-200 font-normal;
+  @apply px-4 py-3 border-b border-[#30353A]/50 text-slate-200 font-normal;
 }
 
 .gf-table tr:hover td {
-  @apply bg-gf-surface/60 text-white;
+  @apply bg-[#181B1E]/60 text-white;
 }
 
 /* Scrollbars */
