@@ -1,0 +1,890 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 2 0 1 82
+    bytecblock "ev:" 0x151f7c75 "cc:" "ch:" 0x30313233343536373839 0x0052 0x004c
+    // smart_contracts/evidence_registry/contract.algo.ts:43
+    // export class EvidenceRegistry extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@13
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0x758f3646 0xa5a83f91 0x89a369ae 0x67539631 0xaf0f0201 0x4e85300b // method "registerEvidence(string,string,string,string)void", method "getEvidence(string)(string,string,string,string,address,uint64,string,address)", method "verifyEvidence(string,string)bool", method "transferCustody(string,address,string)void", method "getCustodyCount(string)uint64", method "getCustodyEntry(string,uint64)(string,address,address,uint64,string)"
+    txna ApplicationArgs 0
+    match registerEvidence getEvidence verifyEvidence transferCustody getCustodyCount getCustodyEntry
+    err
+
+main___algots__.defaultCreate@13:
+    // smart_contracts/evidence_registry/contract.algo.ts:43
+    // export class EvidenceRegistry extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// puya-ts::itoa(i: uint64) -> bytes:
+itoa:
+    proto 1 1
+    frame_dig -1
+    pushint 10
+    <
+    bz itoa_else_body@2
+    bytec 4 // 0x30313233343536373839
+    frame_dig -1
+    intc_2 // 1
+    extract3
+    retsub
+
+itoa_else_body@2:
+    frame_dig -1
+    pushint 10
+    /
+    callsub itoa
+    frame_dig -1
+    pushint 10
+    %
+    bytec 4 // 0x30313233343536373839
+    swap
+    intc_2 // 1
+    extract3
+    concat
+    retsub
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.registerEvidence[routing]() -> void:
+registerEvidence:
+    // smart_contracts/evidence_registry/contract.algo.ts:57
+    // @arc4.abimethod()
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 2
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 3
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 4
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/evidence_registry/contract.algo.ts:65
+    // assert(evidenceId.bytes.length > 2, 'evidenceId cannot be empty')
+    dig 6
+    intc_0 // 2
+    >
+    assert // evidenceId cannot be empty
+    // smart_contracts/evidence_registry/contract.algo.ts:66
+    // assert(caseId.bytes.length > 2, 'caseId cannot be empty')
+    dig 4
+    intc_0 // 2
+    >
+    assert // caseId cannot be empty
+    // smart_contracts/evidence_registry/contract.algo.ts:67
+    // assert(evidenceHash.bytes.length > 2, 'evidenceHash cannot be empty')
+    dig 2
+    intc_0 // 2
+    >
+    assert // evidenceHash cannot be empty
+    // smart_contracts/evidence_registry/contract.algo.ts:68
+    // assert(ipfsCid.bytes.length > 2, 'ipfsCid cannot be empty')
+    dup
+    intc_0 // 2
+    >
+    assert // ipfsCid cannot be empty
+    // smart_contracts/evidence_registry/contract.algo.ts:70
+    // const idStr = evidenceId.native
+    dig 7
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:45
+    // evidenceRecords = BoxMap<string, EvidenceRecord>({ keyPrefix: 'ev:' })
+    bytec_0 // "ev:"
+    dig 1
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:71
+    // assert(!this.evidenceRecords(idStr).exists, 'Evidence record already exists')
+    dup
+    box_len
+    bury 1
+    !
+    assert // Evidence record already exists
+    // smart_contracts/evidence_registry/contract.algo.ts:73
+    // const senderAddr = new arc4.Address(Txn.sender)
+    txn Sender
+    // smart_contracts/evidence_registry/contract.algo.ts:74
+    // const timestamp = new arc4.Uint64(Global.latestTimestamp)
+    global LatestTimestamp
+    itob
+    // smart_contracts/evidence_registry/contract.algo.ts:78-87
+    // const record = new EvidenceRecord({
+    //   evidenceId: evidenceId,
+    //   caseId: caseId,
+    //   evidenceHash: evidenceHash,
+    //   ipfsCid: ipfsCid,
+    //   uploader: senderAddr,
+    //   createdAt: timestamp,
+    //   status: initialStatus,
+    //   currentCustodian: senderAddr,
+    // })
+    intc_3 // 82
+    dig 11
+    +
+    dup
+    itob
+    extract 6 2
+    bytec 5 // 0x0052
+    swap
+    concat
+    swap
+    dig 10
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    uncover 8
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    uncover 6
+    +
+    swap
+    dig 3
+    concat
+    dig 2
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    dig 2
+    concat
+    dig 10
+    concat
+    dig 8
+    concat
+    dig 6
+    concat
+    uncover 5
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:85
+    // status: initialStatus,
+    pushbytes 0x000a52454749535445524544
+    // smart_contracts/evidence_registry/contract.algo.ts:78-87
+    // const record = new EvidenceRecord({
+    //   evidenceId: evidenceId,
+    //   caseId: caseId,
+    //   evidenceHash: evidenceHash,
+    //   ipfsCid: ipfsCid,
+    //   uploader: senderAddr,
+    //   createdAt: timestamp,
+    //   status: initialStatus,
+    //   currentCustodian: senderAddr,
+    // })
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:90
+    // this.evidenceRecords(idStr).value = clone(record)
+    dig 3
+    box_del
+    pop
+    uncover 3
+    swap
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:93-99
+    // const initialCustody = new CustodyRecord({
+    //   evidenceId: evidenceId,
+    //   fromCustodian: senderAddr,
+    //   toCustodian: senderAddr,
+    //   timestamp: timestamp,
+    //   actionReason: new arc4.Str('INITIAL_REGISTRATION'),
+    // })
+    pushint 76
+    dig 7
+    +
+    bytec 6 // 0x004c
+    dig 3
+    concat
+    dig 3
+    concat
+    uncover 2
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    dig 7
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:98
+    // actionReason: new arc4.Str('INITIAL_REGISTRATION'),
+    pushbytes 0x0014494e495449414c5f524547495354524154494f4e
+    // smart_contracts/evidence_registry/contract.algo.ts:93-99
+    // const initialCustody = new CustodyRecord({
+    //   evidenceId: evidenceId,
+    //   fromCustodian: senderAddr,
+    //   toCustodian: senderAddr,
+    //   timestamp: timestamp,
+    //   actionReason: new arc4.Str('INITIAL_REGISTRATION'),
+    // })
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:46
+    // custodyCounts = BoxMap<string, uint64>({ keyPrefix: 'cc:' })
+    bytec_2 // "cc:"
+    dig 3
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:101
+    // this.custodyCounts(idStr).value = Uint64(1)
+    intc_2 // 1
+    itob
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:102
+    // const custodyKey = idStr + ':0'
+    uncover 2
+    pushbytes ":0"
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:47
+    // custodyRecords = BoxMap<string, CustodyRecord>({ keyPrefix: 'ch:' })
+    bytec_3 // "ch:"
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:103
+    // this.custodyRecords(custodyKey).value = clone(initialCustody)
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:106
+    // emit('EvidenceRegistered', evidenceId, caseId, evidenceHash, senderAddr)
+    pushint 38
+    uncover 5
+    +
+    dup
+    itob
+    extract 6 2
+    pushbytes 0x0026
+    swap
+    concat
+    swap
+    uncover 4
+    +
+    itob
+    extract 6 2
+    concat
+    swap
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x1b25fadc // method "EvidenceRegistered(string,string,string,address)"
+    swap
+    concat
+    log
+    // smart_contracts/evidence_registry/contract.algo.ts:57
+    // @arc4.abimethod()
+    intc_2 // 1
+    return
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.getEvidence[routing]() -> void:
+getEvidence:
+    // smart_contracts/evidence_registry/contract.algo.ts:114
+    // @arc4.abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/evidence_registry/contract.algo.ts:116
+    // const idStr = evidenceId.native
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:45
+    // evidenceRecords = BoxMap<string, EvidenceRecord>({ keyPrefix: 'ev:' })
+    bytec_0 // "ev:"
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:117
+    // assert(this.evidenceRecords(idStr).exists, 'Evidence record does not exist')
+    dup
+    box_len
+    bury 1
+    assert // Evidence record does not exist
+    // smart_contracts/evidence_registry/contract.algo.ts:118
+    // return clone(this.evidenceRecords(idStr).value)
+    box_get
+    pop
+    // smart_contracts/evidence_registry/contract.algo.ts:114
+    // @arc4.abimethod({ readonly: true })
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.verifyEvidence[routing]() -> void:
+verifyEvidence:
+    // smart_contracts/evidence_registry/contract.algo.ts:127
+    // @arc4.abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 2
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/evidence_registry/contract.algo.ts:129
+    // const idStr = evidenceId.native
+    swap
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:45
+    // evidenceRecords = BoxMap<string, EvidenceRecord>({ keyPrefix: 'ev:' })
+    bytec_0 // "ev:"
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:130
+    // assert(this.evidenceRecords(idStr).exists, 'Evidence record does not exist')
+    dup
+    box_len
+    bury 1
+    assert // Evidence record does not exist
+    // smart_contracts/evidence_registry/contract.algo.ts:131-132
+    // const record = clone(this.evidenceRecords(idStr).value)
+    // return record.evidenceHash.bytes === providedHash.bytes
+    dup
+    pushint 4
+    intc_0 // 2
+    box_extract
+    btoi
+    dup2
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    box_extract
+    // smart_contracts/evidence_registry/contract.algo.ts:132
+    // return record.evidenceHash.bytes === providedHash.bytes
+    ==
+    // smart_contracts/evidence_registry/contract.algo.ts:127
+    // @arc4.abimethod({ readonly: true })
+    pushbytes 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.transferCustody[routing]() -> void:
+transferCustody:
+    // smart_contracts/evidence_registry/contract.algo.ts:143
+    // @arc4.abimethod()
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    dup
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/evidence_registry/contract.algo.ts:149
+    // const idStr = evidenceId.native
+    dig 3
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:45
+    // evidenceRecords = BoxMap<string, EvidenceRecord>({ keyPrefix: 'ev:' })
+    bytec_0 // "ev:"
+    dig 1
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:150
+    // assert(this.evidenceRecords(idStr).exists, 'Evidence record does not exist')
+    dup
+    box_len
+    bury 1
+    assert // Evidence record does not exist
+    // smart_contracts/evidence_registry/contract.algo.ts:152-153
+    // const record = clone(this.evidenceRecords(idStr).value)
+    // const currentCustodianAddr = record.currentCustodian
+    dup
+    pushints 50 32
+    box_extract // on error: index out of bounds
+    // smart_contracts/evidence_registry/contract.algo.ts:157
+    // Txn.sender === currentCustodianAddr.native,
+    txn Sender
+    dig 1
+    ==
+    // smart_contracts/evidence_registry/contract.algo.ts:156-159
+    // assert(
+    //   Txn.sender === currentCustodianAddr.native,
+    //   'Unauthorized: Txn.sender is not current custodian',
+    // )
+    assert // Unauthorized: Txn.sender is not current custodian
+    // smart_contracts/evidence_registry/contract.algo.ts:161
+    // newCustodian.bytes !== currentCustodianAddr.bytes,
+    dig 4
+    !=
+    // smart_contracts/evidence_registry/contract.algo.ts:160-163
+    // assert(
+    //   newCustodian.bytes !== currentCustodianAddr.bytes,
+    //   'New custodian must be different from current custodian',
+    // )
+    assert // New custodian must be different from current custodian
+    // smart_contracts/evidence_registry/contract.algo.ts:165
+    // const senderAddr = new arc4.Address(Txn.sender)
+    txn Sender
+    // smart_contracts/evidence_registry/contract.algo.ts:166
+    // const timestamp = new arc4.Uint64(Global.latestTimestamp)
+    global LatestTimestamp
+    itob
+    // smart_contracts/evidence_registry/contract.algo.ts:171
+    // evidenceId: record.evidenceId,
+    dig 2
+    intc_3 // 82
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 3
+    intc_3 // 82
+    uncover 2
+    box_extract
+    // smart_contracts/evidence_registry/contract.algo.ts:172
+    // caseId: record.caseId,
+    dig 3
+    intc_0 // 2
+    dup
+    box_extract
+    btoi
+    dig 4
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 5
+    cover 2
+    box_extract
+    // smart_contracts/evidence_registry/contract.algo.ts:173
+    // evidenceHash: record.evidenceHash,
+    dig 4
+    pushint 4
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 5
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 6
+    cover 2
+    box_extract
+    // smart_contracts/evidence_registry/contract.algo.ts:174
+    // ipfsCid: record.ipfsCid,
+    dig 5
+    pushint 6
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 6
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 7
+    cover 2
+    box_extract
+    // smart_contracts/evidence_registry/contract.algo.ts:175
+    // uploader: record.uploader,
+    dig 6
+    pushints 8 32
+    box_extract // on error: index out of bounds
+    // smart_contracts/evidence_registry/contract.algo.ts:176
+    // createdAt: record.createdAt,
+    dig 7
+    pushints 40 8
+    box_extract // on error: index out of bounds
+    // smart_contracts/evidence_registry/contract.algo.ts:170-179
+    // const updatedRecord = new EvidenceRecord({
+    //   evidenceId: record.evidenceId,
+    //   caseId: record.caseId,
+    //   evidenceHash: record.evidenceHash,
+    //   ipfsCid: record.ipfsCid,
+    //   uploader: record.uploader,
+    //   createdAt: record.createdAt,
+    //   status: newStatus,
+    //   currentCustodian: newCustodian,
+    // })
+    dig 5
+    len
+    intc_3 // 82
+    +
+    dup
+    itob
+    extract 6 2
+    bytec 5 // 0x0052
+    swap
+    concat
+    dig 6
+    len
+    uncover 2
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 5
+    len
+    uncover 2
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 4
+    len
+    uncover 2
+    +
+    swap
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    dig 10
+    concat
+    uncover 4
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:177
+    // status: newStatus,
+    pushbytes 0x0013435553544f44595f5452414e53464552524544
+    // smart_contracts/evidence_registry/contract.algo.ts:170-179
+    // const updatedRecord = new EvidenceRecord({
+    //   evidenceId: record.evidenceId,
+    //   caseId: record.caseId,
+    //   evidenceHash: record.evidenceHash,
+    //   ipfsCid: record.ipfsCid,
+    //   uploader: record.uploader,
+    //   createdAt: record.createdAt,
+    //   status: newStatus,
+    //   currentCustodian: newCustodian,
+    // })
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:181
+    // this.evidenceRecords(idStr).value = clone(updatedRecord)
+    dig 3
+    box_del
+    pop
+    uncover 3
+    swap
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:46
+    // custodyCounts = BoxMap<string, uint64>({ keyPrefix: 'cc:' })
+    bytec_2 // "cc:"
+    dig 3
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:184
+    // const currentCount = this.custodyCounts(idStr).value
+    dup
+    box_get
+    assert // Box must have value
+    btoi
+    // smart_contracts/evidence_registry/contract.algo.ts:185
+    // const custodyKey = idStr + ':' + currentCount.toString()
+    uncover 4
+    pushbytes ":"
+    concat
+    dig 1
+    callsub itoa
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:187-193
+    // const custodyEntry = new CustodyRecord({
+    //   evidenceId: evidenceId,
+    //   fromCustodian: senderAddr,
+    //   toCustodian: newCustodian,
+    //   timestamp: timestamp,
+    //   actionReason: actionReason,
+    // })
+    pushint 76
+    dig 8
+    +
+    bytec 6 // 0x004c
+    dig 6
+    concat
+    dig 8
+    concat
+    uncover 5
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    dig 8
+    concat
+    dig 5
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:47
+    // custodyRecords = BoxMap<string, CustodyRecord>({ keyPrefix: 'ch:' })
+    bytec_3 // "ch:"
+    uncover 2
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:195
+    // this.custodyRecords(custodyKey).value = clone(custodyEntry)
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:196
+    // this.custodyCounts(idStr).value = currentCount + Uint64(1)
+    intc_2 // 1
+    +
+    itob
+    box_put
+    // smart_contracts/evidence_registry/contract.algo.ts:199
+    // emit('CustodyTransferred', evidenceId, senderAddr, newCustodian, actionReason)
+    pushint 68
+    uncover 4
+    +
+    pushbytes 0x0044
+    uncover 2
+    concat
+    uncover 3
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x6f06759b // method "CustodyTransferred(string,address,address,string)"
+    swap
+    concat
+    log
+    // smart_contracts/evidence_registry/contract.algo.ts:143
+    // @arc4.abimethod()
+    intc_2 // 1
+    return
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.getCustodyCount[routing]() -> void:
+getCustodyCount:
+    // smart_contracts/evidence_registry/contract.algo.ts:207
+    // @arc4.abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/evidence_registry/contract.algo.ts:209
+    // const idStr = evidenceId.native
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:45
+    // evidenceRecords = BoxMap<string, EvidenceRecord>({ keyPrefix: 'ev:' })
+    bytec_0 // "ev:"
+    dig 1
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:210
+    // assert(this.evidenceRecords(idStr).exists, 'Evidence record does not exist')
+    box_len
+    bury 1
+    assert // Evidence record does not exist
+    // smart_contracts/evidence_registry/contract.algo.ts:46
+    // custodyCounts = BoxMap<string, uint64>({ keyPrefix: 'cc:' })
+    bytec_2 // "cc:"
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:211
+    // return this.custodyCounts(idStr).value
+    box_get
+    assert // Box must have value
+    btoi
+    // smart_contracts/evidence_registry/contract.algo.ts:207
+    // @arc4.abimethod({ readonly: true })
+    itob
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts/evidence_registry/contract.algo.ts::EvidenceRegistry.getCustodyEntry[routing]() -> void:
+getCustodyEntry:
+    // smart_contracts/evidence_registry/contract.algo.ts:220
+    // @arc4.abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/evidence_registry/contract.algo.ts:222
+    // const idStr = evidenceId.native
+    swap
+    extract 2 0
+    // smart_contracts/evidence_registry/contract.algo.ts:223
+    // const custodyKey = idStr + ':' + index.toString()
+    pushbytes ":"
+    concat
+    swap
+    callsub itoa
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:47
+    // custodyRecords = BoxMap<string, CustodyRecord>({ keyPrefix: 'ch:' })
+    bytec_3 // "ch:"
+    swap
+    concat
+    // smart_contracts/evidence_registry/contract.algo.ts:224
+    // assert(this.custodyRecords(custodyKey).exists, 'Custody entry does not exist')
+    dup
+    box_len
+    bury 1
+    assert // Custody entry does not exist
+    // smart_contracts/evidence_registry/contract.algo.ts:225
+    // return clone(this.custodyRecords(custodyKey).value)
+    box_get
+    pop
+    // smart_contracts/evidence_registry/contract.algo.ts:220
+    // @arc4.abimethod({ readonly: true })
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
