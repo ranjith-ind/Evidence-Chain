@@ -13,7 +13,13 @@
     "backend:test": "ts-node -r dotenv/config backend/tests/evidence-api.test.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:test": "ts-node -r dotenv/config backend/tests/database.test.ts"
+    "db:test": "ts-node -r dotenv/config backend/tests/database.test.ts",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build",
+    "docker:logs": "docker compose logs -f",
+    "docker:ps": "docker compose ps",
+    "docker:test": "ts-node -r dotenv/config backend/tests/x402-payment.test.ts"
   },
   "engines": {
     "node": ">=22.0",

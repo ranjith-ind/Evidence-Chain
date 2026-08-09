@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.tours
+.vscode
+dist
+postgres_data
+ipfs_data
+coverage
+*.env
+!.env.example
+!.env.docker.example

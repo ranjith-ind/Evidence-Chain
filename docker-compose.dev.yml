@@ -1,0 +1,43 @@
+networks:
+  evidencechain-network:
+    driver: bridge
+
+volumes:
+  postgres_data_dev:
+  ipfs_data_dev:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: evidencechain-postgres-dev
+    environment:
+      POSTGRES_DB: evidencechain
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    networks:
+      - evidencechain-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evidencechain"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ipfs:
+    image: ipfs/kubo:v0.32.0
+    container_name: evidencechain-ipfs-dev
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs_data_dev:/data/ipfs
+    networks:
+      - evidencechain-network
+    healthcheck:
+      test: ["CMD", "ipfs", "id"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
