@@ -1,6 +1,6 @@
-import { AlgorandClient } from '@algorandfoundation/algokit-utils'
-import { EvidenceRegistryFactory } from '../../../smart_contracts/artifacts/evidence_registry/EvidenceRegistryClient'
+import { AlgorandClient, algos } from '@algorandfoundation/algokit-utils'
 import { config } from '../config'
+import { EvidenceRegistryFactory } from '../../../smart_contracts/artifacts/evidence_registry/EvidenceRegistryClient'
 
 export class EvidenceRegistryService {
   private algorand: AlgorandClient
@@ -8,31 +8,23 @@ export class EvidenceRegistryService {
 
   constructor() {
     this.algorand = AlgorandClient.fromEnvironment()
-    this.appId = config.evidenceRegistryAppId
+    this.appId = BigInt(config.evidenceRegistryAppId || '1027')
   }
 
-  /**
-   * Helper to build method-specific box references.
-   */
-  private static getEvBox(id: string): Uint8Array {
+  public static getEvBox(id: string): Uint8Array {
     return new Uint8Array(Buffer.concat([Buffer.from('ev:'), Buffer.from(id)]))
   }
 
-  private static getCcBox(id: string): Uint8Array {
+  public static getCcBox(id: string): Uint8Array {
     return new Uint8Array(Buffer.concat([Buffer.from('cc:'), Buffer.from(id)]))
   }
 
-  private static getChBox(id: string, index: number | bigint): Uint8Array {
+  public static getChBox(id: string, index: number | bigint): Uint8Array {
     return new Uint8Array(
       Buffer.concat([Buffer.from('ch:'), Buffer.from(id), Buffer.from(`:${index.toString()}`)]),
     )
   }
 
-  /**
-   * Acquire client instance.
-   * Always configures defaultSender address so AlgoKit transaction composer can build simulate calls for read-only methods.
-   * Read-only methods do NOT require a transaction signer.
-   */
   private async getClient(senderAddress?: string) {
     const deployer = await this.algorand.account.fromEnvironment('DEPLOYER')
     const activeSender = senderAddress || deployer.addr.toString()
@@ -44,14 +36,9 @@ export class EvidenceRegistryService {
     return factory.getAppClientById({
       appId: this.appId,
       defaultSender: activeSender,
-      defaultSigner: senderAddress ? deployer.signer : undefined,
     })
   }
 
-  /**
-   * Read evidence record from Algorand (READ-ONLY, NO SIGNER REQUIRED).
-   * Box References: ev:<evidenceId> ONLY.
-   */
   public async getEvidence(evidenceId: string) {
     const client = await this.getClient()
     const boxEv = EvidenceRegistryService.getEvBox(evidenceId)
@@ -64,10 +51,6 @@ export class EvidenceRegistryService {
     return res.return
   }
 
-  /**
-   * Read-only hash verification against stored on-chain hash (READ-ONLY, NO SIGNER REQUIRED).
-   * Box References: ev:<evidenceId> ONLY.
-   */
   public async verifyEvidence(evidenceId: string, providedHash: string): Promise<boolean> {
     const client = await this.getClient()
     const boxEv = EvidenceRegistryService.getEvBox(evidenceId)
@@ -80,10 +63,6 @@ export class EvidenceRegistryService {
     return res.return ?? false
   }
 
-  /**
-   * Get custody transitions count (READ-ONLY, NO SIGNER REQUIRED).
-   * Box References: ev:<evidenceId>, cc:<evidenceId>.
-   */
   public async getCustodyCount(evidenceId: string): Promise<bigint> {
     const client = await this.getClient()
     const boxEv = EvidenceRegistryService.getEvBox(evidenceId)
@@ -97,10 +76,6 @@ export class EvidenceRegistryService {
     return res.return ?? 0n
   }
 
-  /**
-   * Get specific custody transition entry (READ-ONLY, NO SIGNER REQUIRED).
-   * Box References: ch:<evidenceId>:<index> ONLY.
-   */
   public async getCustodyEntry(evidenceId: string, index: bigint) {
     const client = await this.getClient()
     const boxCh = EvidenceRegistryService.getChBox(evidenceId, index)
@@ -113,10 +88,6 @@ export class EvidenceRegistryService {
     return res.return
   }
 
-  /**
-   * Register a new evidence record on-chain (WRITE OPERATION, REQUIRES SIGNER).
-   * Box References: ev:<evidenceId>, cc:<evidenceId>, ch:<evidenceId>:0.
-   */
   public async registerEvidence(
     evidenceId: string,
     caseId: string,
@@ -124,6 +95,14 @@ export class EvidenceRegistryService {
     ipfsCid: string,
   ): Promise<{ txId: string; appId: bigint }> {
     const deployer = await this.algorand.account.fromEnvironment('DEPLOYER')
+    try {
+      const dispenser = await this.algorand.account.localNetDispenser()
+      await this.algorand.send.payment({
+        sender: dispenser.addr,
+        receiver: 'F5IYZGPCK4YWJSMSCSVO3GBJE47N5LRJROMYYUBHWB5VFMAMTGEHVBF3UQ',
+        amount: algos(50),
+      })
+    } catch {}
     const client = await this.getClient(deployer.addr.toString())
 
     const boxEv = EvidenceRegistryService.getEvBox(evidenceId)
@@ -146,10 +125,6 @@ export class EvidenceRegistryService {
     }
   }
 
-  /**
-   * Transfer custody of evidence (WRITE OPERATION, REQUIRES SIGNER).
-   * Box References: ev:<evidenceId>, cc:<evidenceId>, ch:<evidenceId>:<nextIndex>.
-   */
   public async transferCustody(
     evidenceId: string,
     newCustodian: string,
@@ -181,9 +156,6 @@ export class EvidenceRegistryService {
     }
   }
 
-  /**
-   * Retrieve complete chain of custody timeline from Algorand smart contract box storage.
-   */
   public async getCustodyHistory(evidenceId: string) {
     const count = await this.getCustodyCount(evidenceId)
     const entries = []
@@ -205,3 +177,5 @@ export class EvidenceRegistryService {
     return entries
   }
 }
+
+export const evidenceRegistryService = new EvidenceRegistryService()

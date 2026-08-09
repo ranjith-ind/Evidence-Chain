@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { createApp } from '../src/app'
 import { prisma } from '../src/services/db.service'
-import { AlgorandClient } from '@algorandfoundation/algokit-utils'
+import { AlgorandClient, algos } from '@algorandfoundation/algokit-utils'
 import { x402Service, X402Service } from '../src/services/x402.service'
 import { HasherService } from '../src/utils/hashing.service'
 import algosdk from 'algosdk'
@@ -29,6 +29,14 @@ async function runPhase7X402Tests() {
 
   // Setup test environment
   const deployerAccount = await algorand.account.fromEnvironment('DEPLOYER')
+  try {
+    const dispenser = await algorand.account.localNetDispenser()
+    await algorand.send.payment({
+      sender: dispenser.addr,
+      receiver: deployerAccount.addr.toString(),
+      amount: algos(50),
+    })
+  } catch {}
 
   // Ensure deployer user exists in DB
   await prisma.user.upsert({
