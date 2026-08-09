@@ -180,4 +180,28 @@ export class EvidenceRegistryService {
       txId: res.transaction.txID(),
     }
   }
+
+  /**
+   * Retrieve complete chain of custody timeline from Algorand smart contract box storage.
+   */
+  public async getCustodyHistory(evidenceId: string) {
+    const count = await this.getCustodyCount(evidenceId)
+    const entries = []
+
+    for (let i = 0n; i < count; i++) {
+      const entry = await this.getCustodyEntry(evidenceId, i)
+      if (entry) {
+        entries.push({
+          index: i.toString(),
+          evidenceId: entry.evidenceId,
+          fromCustodian: entry.fromCustodian,
+          toCustodian: entry.toCustodian,
+          timestamp: entry.timestamp.toString(),
+          actionReason: entry.actionReason,
+        })
+      }
+    }
+
+    return entries
+  }
 }

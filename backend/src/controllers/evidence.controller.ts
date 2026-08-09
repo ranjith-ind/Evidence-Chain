@@ -31,7 +31,7 @@ export class EvidenceController {
         throw new AppError('Missing required parameter: caseId', 400)
       }
 
-      const uploaderAddress = req.body.uploaderAddress || req.headers['x-wallet-address'] as string
+      const uploaderAddress = req.body.uploaderAddress || (req.headers['x-wallet-address'] as string)
 
       const result = await this.evidenceService.prepareEvidence(
         req.file.buffer,
@@ -124,7 +124,7 @@ export class EvidenceController {
         throw new AppError('Missing required parameter: evidenceId', 400)
       }
 
-      const verifierAddress = req.body.verifierAddress || req.headers['x-wallet-address'] as string
+      const verifierAddress = req.body.verifierAddress || (req.headers['x-wallet-address'] as string)
 
       const result = await this.evidenceService.verifyEvidence(
         evidenceId.trim(),
@@ -163,16 +163,13 @@ export class EvidenceController {
       }
 
       const trimmedId = evidenceId.trim()
-
-      // 1. Fetch PostgreSQL application metadata
       const dbRecord = await this.dbService.getEvidenceByEvidenceId(trimmedId)
 
-      // 2. Fetch Authoritative Algorand Smart Contract Record
       let blockchainRecord: any = null
       try {
         blockchainRecord = await this.evidenceService['registryService'].getEvidence(trimmedId)
       } catch {
-        // Not on-chain yet or read error
+        // Not on-chain yet
       }
 
       if (!dbRecord && !blockchainRecord) {
@@ -183,7 +180,6 @@ export class EvidenceController {
         evidenceId: trimmedId,
         caseId: dbRecord?.case?.caseNumber || blockchainRecord?.caseId,
         status: dbRecord?.status || blockchainRecord?.status,
-        // Authoritative Blockchain Truth
         blockchain: blockchainRecord
           ? {
               evidenceId: blockchainRecord.evidenceId,
@@ -196,7 +192,6 @@ export class EvidenceController {
               status: blockchainRecord.status,
             }
           : null,
-        // PostgreSQL Application Metadata
         application: dbRecord
           ? {
               id: dbRecord.id,
@@ -216,6 +211,83 @@ export class EvidenceController {
             }
           : null,
       })
+    } catch (err: any) {
+      next(err)
+    }
+  }
+
+  /**
+   * POST /api/evidence/:evidenceId/transfer-custody
+   * Transfers custody of evidence on Algorand smart contract.
+   */
+  public transferCustody = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const evidenceId = req.params.evidenceId
+      const { newCustodian, actionReason } = req.body
+
+      if (!newCustodian || typeof newCustodian !== 'string' || newCustodian.trim() === '') {
+        throw new AppError('Missing required parameter: newCustodian', 400)
+      }
+
+      if (!actionReason || typeof actionReason !== 'string' || actionReason.trim() === '') {
+        throw new AppError('Missing required parameter: actionReason', 400)
+      }
+
+      const registryService = this.evidenceService['registryService']
+      const count = await registryService.getCustodyCount(evidenceId)
+
+      const result = await registryService.transferCustody(
+        evidenceId,
+        newCustodian.trim(),
+        actionReason.trim(),
+        count,
+      )
+
+      await this.dbService.logAudit('CUSTODY_TRANSFERRED', newCustodian.trim(), evidenceId, {
+        txId: result.txId,
+        actionReason,
+      })
+
+      res.status(200).json({
+        evidenceId,
+        txId: result.txId,
+        newCustodian: newCustodian.trim(),
+        actionReason: actionReason.trim(),
+      })
+    } catch (err: any) {
+      next(err)
+    }
+  }
+
+  /**
+   * GET /api/evidence/:evidenceId/custody
+   * Reads complete chain of custody timeline from Algorand smart contract box storage.
+   */
+  public getCustodyTimeline = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const evidenceId = req.params.evidenceId
+      const registryService = this.evidenceService['registryService']
+
+      const history = await registryService.getCustodyHistory(evidenceId)
+
+      res.status(200).json({
+        evidenceId,
+        custodyCount: history.length,
+        timeline: history,
+      })
+    } catch (err: any) {
+      next(err)
+    }
+  }
+
+  /**
+   * GET /api/stats
+   * Computes real dashboard summary metrics from PostgreSQL database.
+   */
+  public getStats = async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const stats = await this.dbService.getStats()
+      res.status(200).json(stats)
     } catch (err: any) {
       next(err)
     }

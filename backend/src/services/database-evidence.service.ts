@@ -215,4 +215,25 @@ export class DatabaseEvidenceService {
       },
     })
   }
+
+  /**
+   * Compute real dashboard metrics from PostgreSQL.
+   */
+  public async getStats() {
+    const totalCases = await prisma.case.count()
+    const totalEvidence = await prisma.evidence.count()
+    const registeredEvidence = await prisma.evidence.count({ where: { status: EvidenceStatus.REGISTERED } })
+    const preparedEvidence = await prisma.evidence.count({ where: { status: EvidenceStatus.PREPARED } })
+    const authenticVerifications = await prisma.verificationRecord.count({ where: { result: VerificationResult.AUTHENTIC } })
+    const tamperedVerifications = await prisma.verificationRecord.count({ where: { result: VerificationResult.TAMPERED } })
+
+    return {
+      totalCases,
+      totalEvidence,
+      registeredEvidence,
+      preparedEvidence,
+      authenticVerifications,
+      tamperedVerifications,
+    }
+  }
 }

@@ -2,6 +2,7 @@ import express, { Application } from 'express'
 import cors from 'cors'
 import { createEvidenceRouter } from './routes/evidence.routes'
 import { createCaseRouter } from './routes/case.routes'
+import { EvidenceController } from './controllers/evidence.controller'
 import { errorHandler } from './middleware/error-handler'
 
 export function createApp(): Application {
@@ -16,6 +17,10 @@ export function createApp(): Application {
   app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() })
   })
+
+  // Dashboard Stats endpoint
+  const evidenceController = new EvidenceController()
+  app.get('/api/stats', evidenceController.getStats)
 
   // API routes
   app.use('/api/cases', createCaseRouter())
