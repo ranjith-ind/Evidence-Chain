@@ -1,15 +1,17 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useDashboardStats, useCases } from '../hooks/useEvidenceChain'
+import { EvidenceNetworkGraph } from '../components/visualization/EvidenceNetworkGraph'
 import { StatusBadge } from '../components/data-display/StatusBadge'
 import { HashDisplay } from '../components/data-display/HashDisplay'
 import {
-  FolderKanban,
   FileSearch,
-  UploadCloud,
   FileCheck2,
+  FolderKanban,
   ArrowRight,
   ShieldCheck,
+  Activity,
+  PlusCircle,
 } from 'lucide-react'
 
 export const DashboardView: React.FC = () => {
@@ -20,281 +22,195 @@ export const DashboardView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto font-sans">
-      {/* PPT Hero Header Banner */}
-      <div className="bg-ec-hero p-6 rounded-lg border border-ec-navy shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Hero Header Area */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ec-navy/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-white tracking-tight">Forensic Operations Center</h1>
-            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-ec-teal/30 text-ec-light border border-ec-teal/50">
-              REAL-TIME INTEGRITY
-            </span>
+            <h1 className="text-xl font-bold text-white tracking-tight">EVIDENCECHAIN</h1>
+            <span className="text-xs font-semibold text-ec-light">Evidence Integrity Command Center</span>
           </div>
-          <p className="text-xs text-slate-300 mt-1">
-            Digital evidence protection, cryptographic SHA-256 digests, and Algorand smart contract box storage.
+          <p className="text-xs text-slate-400 mt-1 font-sans">
+            Cryptographic evidence protection • IPFS • Algorand App #1027 • x402
           </p>
         </div>
 
+        {/* Right Side Action Cluster */}
         <div className="flex items-center gap-2">
-          <Link
-            to="/cases/new"
-            className="btn-ec-secondary"
-          >
-            + New Case
+          <Link to="/evidence/upload" className="btn-ec-primary text-xs">
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>+ Add Evidence</span>
           </Link>
-          <Link
-            to="/evidence/upload"
-            className="btn-ec-primary"
-          >
-            + Evidence Intake
+          <Link to="/evidence/verify" className="btn-ec-secondary text-xs">
+            <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Verify</span>
+          </Link>
+          <Link to="/evidence/explorer" className="btn-ec-secondary text-xs">
+            <FileSearch className="w-3.5 h-3.5 text-ec-tealSlate" />
+            <span>Search</span>
           </Link>
         </div>
       </div>
 
-      {/* Investigation Summary Panel (Structured, non-card bar) */}
-      <div className="ec-panel p-4 flex flex-wrap items-center justify-between gap-6 border-l-4 border-l-ec-navy">
-        <div className="flex items-center gap-6">
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-ec-tealSlate">Active Cases</span>
-            <span className="text-lg font-bold font-mono text-white">
-              {statsLoading ? '...' : stats?.totalCases ?? 0}
-            </span>
-          </div>
-          <div className="h-8 w-px bg-ec-navy" />
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-ec-tealSlate">Total Evidence</span>
-            <span className="text-lg font-bold font-mono text-white">
-              {statsLoading ? '...' : stats?.totalEvidence ?? 0}
-            </span>
-          </div>
-          <div className="h-8 w-px bg-ec-navy" />
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-emerald-400">Blockchain Anchored</span>
-            <span className="text-lg font-bold font-mono text-emerald-400">
-              {statsLoading ? '...' : stats?.registeredEvidence ?? 0}
-            </span>
-          </div>
-          <div className="h-8 w-px bg-ec-navy" />
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-amber-400">Pending Registration</span>
-            <span className="text-lg font-bold font-mono text-amber-400">
-              {statsLoading ? '...' : stats?.preparedEvidence ?? 0}
-            </span>
-          </div>
+      {/* LEVEL 1: Evidence Integrity Network Visualization */}
+      <EvidenceNetworkGraph />
+
+      {/* LEVEL 2: ONE Compact Typography-Based Integrity Summary */}
+      <div className="ec-panel p-4 flex flex-wrap items-center justify-around gap-6 border-l-4 border-l-ec-navy">
+        <div className="flex flex-col items-center">
+          <span className="text-2xl font-bold font-mono text-white">
+            {statsLoading ? '...' : stats?.registeredEvidence ?? 0}
+          </span>
+          <span className="text-[10px] font-mono uppercase text-ec-tealSlate tracking-wider">Anchored</span>
         </div>
 
-        <div className="flex items-center gap-6 border-t sm:border-t-0 sm:border-l border-ec-navy pt-3 sm:pt-0 sm:pl-6">
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-emerald-400">Authentic Verifications</span>
-            <span className="text-lg font-bold font-mono text-emerald-400">
-              {statsLoading ? '...' : stats?.authenticVerifications ?? 0}
-            </span>
-          </div>
-          <div className="h-8 w-px bg-ec-navy" />
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase text-rose-400">Tamper Attempts</span>
-            <span className="text-lg font-bold font-mono text-rose-400">
-              {statsLoading ? '...' : stats?.tamperedVerifications ?? 0}
-            </span>
-          </div>
+        <div className="h-8 w-px bg-ec-navy" />
+
+        <div className="flex flex-col items-center">
+          <span className="text-2xl font-bold font-mono text-emerald-400">
+            {statsLoading ? '...' : stats?.authenticVerifications ?? 0}
+          </span>
+          <span className="text-[10px] font-mono uppercase text-emerald-400 tracking-wider">Verified</span>
+        </div>
+
+        <div className="h-8 w-px bg-ec-navy" />
+
+        <div className="flex flex-col items-center">
+          <span className="text-2xl font-bold font-mono text-amber-400">
+            {statsLoading ? '...' : stats?.preparedEvidence ?? 0}
+          </span>
+          <span className="text-[10px] font-mono uppercase text-amber-400 tracking-wider">Pending</span>
+        </div>
+
+        <div className="h-8 w-px bg-ec-navy" />
+
+        <div className="flex flex-col items-center">
+          <span className="text-2xl font-bold font-mono text-rose-400">
+            {statsLoading ? '...' : stats?.tamperedVerifications ?? 0}
+          </span>
+          <span className="text-[10px] font-mono uppercase text-rose-400 tracking-wider">Tampered</span>
         </div>
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Active Cases Table (2 cols) */}
-        <div className="lg:col-span-2 ec-panel">
-          <div className="ec-panel-header">
-            <div className="flex items-center gap-2">
-              <FolderKanban className="w-4 h-4 text-ec-tealSlate" />
-              <span>Active Investigation Cases</span>
-            </div>
-            <Link to="/cases" className="text-ec-light hover:underline flex items-center gap-1 font-mono text-[11px]">
-              <span>View All</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-
-          {casesLoading ? (
-            <div className="p-8 text-center text-xs text-slate-400 font-mono">Querying PostgreSQL database...</div>
-          ) : !cases || cases.length === 0 ? (
-            <div className="p-8 text-center flex flex-col items-center gap-2">
-              <p className="text-xs text-slate-400">No active investigation cases recorded.</p>
-              <Link to="/cases/new" className="text-xs text-ec-light hover:underline font-mono">
-                Open New Case
-              </Link>
-            </div>
-          ) : (
-            <table className="ec-table">
-              <thead>
-                <tr>
-                  <th>Case ID</th>
-                  <th>Title / Subject</th>
-                  <th>Evidence Items</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cases.slice(0, 5).map((c) => (
-                  <tr key={c.id}>
-                    <td className="font-mono font-bold text-ec-light">{c.caseNumber}</td>
-                    <td className="font-medium text-white max-w-xs truncate">{c.title}</td>
-                    <td className="font-mono text-slate-300">{c.evidence?.length ?? 0} Assets</td>
-                    <td>
-                      <StatusBadge status={c.status} />
-                    </td>
-                    <td>
-                      <Link
-                        to={`/cases/${c.id}`}
-                        className="text-xs text-ec-tealSlate hover:text-white font-mono underline"
-                      >
-                        Inspect
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-
-        {/* Right Column: Quick Operations & System Integrity Console */}
-        <div className="flex flex-col gap-6">
-          <div className="ec-panel">
-            <div className="ec-panel-header">
-              <span>Quick Operations</span>
-            </div>
-            <div className="p-3 flex flex-col gap-2">
-              <Link
-                to="/evidence/verify"
-                className="p-3 rounded bg-ec-deepNavy border border-emerald-500/30 hover:border-emerald-500/60 transition-colors flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <FileCheck2 className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-semibold text-white group-hover:text-emerald-300">
-                    Verify Evidence Integrity
-                  </span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400" />
-              </Link>
-
-              <Link
-                to="/evidence/upload"
-                className="p-3 rounded bg-ec-deepNavy border border-ec-navy hover:border-ec-teal transition-colors flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <UploadCloud className="w-4 h-4 text-ec-tealSlate" />
-                  <span className="text-xs font-semibold text-white group-hover:text-ec-light">
-                    Evidence Intake Wizard
-                  </span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-ec-light" />
-              </Link>
-
-              <Link
-                to="/evidence/explorer"
-                className="p-3 rounded bg-ec-deepNavy border border-ec-navy hover:border-ec-teal transition-colors flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <FileSearch className="w-4 h-4 text-slate-400" />
-                  <span className="text-xs font-semibold text-white group-hover:text-slate-200">
-                    Search Evidence Index
-                  </span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Telemetry Console */}
-          <div className="ec-panel p-4 flex flex-col gap-3">
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-slate-300 border-b border-ec-navy pb-2">
-              <ShieldCheck className="w-4 h-4 text-ec-tealSlate" />
-              <span>System Integrity Status</span>
-            </div>
-
-            <div className="flex flex-col gap-2 font-mono text-[11px]">
-              <div className="flex justify-between items-center text-slate-300">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" /> Algorand LocalNet
-                </span>
-                <span className="text-emerald-400 font-bold">Connected</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-ec-tealSlate" /> EvidenceRegistry
-                </span>
-                <span className="text-ec-light font-bold">App #1027</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-ec-tealSlate" /> IPFS Storage
-                </span>
-                <span className="text-ec-light font-bold">Available</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-ec-tealSlate" /> PostgreSQL DB
-                </span>
-                <span className="text-ec-light font-bold">Connected</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Table: Recent Evidence Ingestions */}
-      <div className="ec-panel">
-        <div className="ec-panel-header">
-          <div className="flex items-center gap-2">
-            <FileSearch className="w-4 h-4 text-ec-tealSlate" />
-            <span>Recent Evidence Ingestions</span>
-          </div>
-          <Link to="/evidence/explorer" className="text-ec-light hover:underline flex items-center gap-1 font-mono text-[11px]">
-            <span>Full Evidence Index</span>
-            <ArrowRight className="w-3 h-3" />
+      {/* LEVEL 3: Primary Evidence Objects Cards Grid (Top 3 Relevant Assets) */}
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-ec-tealSlate" />
+            <span>Protected Digital Evidence Objects</span>
+          </h2>
+          <Link to="/evidence/explorer" className="text-xs text-ec-light hover:underline font-mono">
+            View All Index →
           </Link>
         </div>
 
         {allEvidence.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-400 font-mono">No evidence records ingested yet.</div>
+          <div className="ec-panel p-8 text-center text-xs text-slate-400 font-mono">
+            No evidence records ingested yet. Click + Add Evidence to start.
+          </div>
         ) : (
-          <table className="ec-table">
-            <thead>
-              <tr>
-                <th>Evidence ID</th>
-                <th>File Name</th>
-                <th>Case Number</th>
-                <th>SHA-256 Digest</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {allEvidence.slice(0, 5).map((ev) => (
-                <tr key={ev.id}>
-                  <td className="font-mono font-bold text-ec-light">{ev.evidenceId}</td>
-                  <td className="font-medium text-white">{ev.fileName}</td>
-                  <td className="font-mono text-slate-300">{ev.caseNumber}</td>
-                  <td>
-                    <HashDisplay hash={ev.sha256Hash} truncateLength={6} />
-                  </td>
-                  <td>
-                    <StatusBadge status={ev.status} />
-                  </td>
-                  <td>
-                    <Link
-                      to={`/evidence/${ev.evidenceId}`}
-                      className="text-xs text-ec-tealSlate hover:underline font-mono"
-                    >
-                      Inspect Record →
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {allEvidence.slice(0, 3).map((ev) => (
+              <div
+                key={ev.id}
+                className="bg-ec-navySecondary border border-ec-navy p-4 rounded-lg flex flex-col justify-between gap-3 hover:border-ec-teal transition-all shadow-md group"
+              >
+                <div className="flex items-start justify-between">
+                  <div className="flex flex-col">
+                    <span className="font-mono text-xs font-bold text-ec-light group-hover:text-white">
+                      {ev.evidenceId}
+                    </span>
+                    <span className="text-xs font-medium text-white truncate max-w-[180px]">{ev.fileName}</span>
+                  </div>
+                  <StatusBadge status={ev.status} />
+                </div>
+
+                <HashDisplay hash={ev.sha256Hash} label="SHA-256 Digest" truncateLength={8} />
+
+                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-ec-navy">
+                  <span>Case: {ev.caseNumber}</span>
+                  <Link
+                    to={`/evidence/${ev.evidenceId}`}
+                    className="text-ec-tealSlate hover:text-white flex items-center gap-1 font-semibold"
+                  >
+                    <span>Inspect</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
+      </div>
+
+      {/* LEVEL 4 & 5: Activity Feed & Investigations Selector Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* LEVEL 4: Recent Evidence Activity Feed Stream */}
+        <div className="ec-panel">
+          <div className="ec-panel-header">
+            <div className="flex items-center gap-2">
+              <Activity className="w-4 h-4 text-ec-tealSlate" />
+              <span>Recent Evidence Activity Feed</span>
+            </div>
+          </div>
+
+          <div className="p-4 flex flex-col gap-3 font-mono text-xs">
+            {allEvidence.length === 0 ? (
+              <div className="text-slate-400 text-center py-4">No recent evidence activity.</div>
+            ) : (
+              allEvidence.slice(0, 4).map((ev, idx) => (
+                <div key={idx} className="flex items-center justify-between p-2.5 rounded bg-ec-deepNavy/80 border border-ec-navy/60">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <div className="flex flex-col">
+                      <span className="font-bold text-white">{ev.evidenceId}</span>
+                      <span className="text-[10px] text-slate-400">
+                        {ev.status === 'REGISTERED' ? 'Blockchain anchored on App #1027' : 'Prepared for registration'}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-[10px] text-ec-tealSlate">
+                    {new Date(ev.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* LEVEL 5: Investigations Selector (Compact Rows) */}
+        <div className="ec-panel">
+          <div className="ec-panel-header">
+            <div className="flex items-center gap-2">
+              <FolderKanban className="w-4 h-4 text-ec-tealSlate" />
+              <span>Investigations</span>
+            </div>
+            <Link to="/cases" className="text-ec-light hover:underline text-[11px]">
+              Manage
+            </Link>
+          </div>
+
+          <div className="p-4 flex flex-col gap-2.5">
+            {casesLoading ? (
+              <div className="text-xs text-slate-400 font-mono">Loading cases...</div>
+            ) : !cases || cases.length === 0 ? (
+              <div className="text-xs text-slate-400 font-mono text-center py-4">No cases opened yet.</div>
+            ) : (
+              cases.slice(0, 4).map((c) => (
+                <Link
+                  key={c.id}
+                  to={`/cases/${c.id}`}
+                  className="p-3 rounded bg-ec-deepNavy/80 border border-ec-navy/60 hover:border-ec-teal flex items-center justify-between transition-colors group"
+                >
+                  <div className="flex flex-col">
+                    <span className="font-mono text-xs font-bold text-ec-light group-hover:text-white">{c.caseNumber}</span>
+                    <span className="text-xs font-medium text-slate-300 truncate max-w-xs">{c.title}</span>
+                  </div>
+                  <span className="font-mono text-xs text-ec-tealSlate">{c.evidence?.length ?? 0} Evidence</span>
+                </Link>
+              ))
+            )}
+          </div>
+        </div>
       </div>
     </div>
   )
