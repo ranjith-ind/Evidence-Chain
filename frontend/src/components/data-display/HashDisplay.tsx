@@ -34,7 +34,7 @@ export const HashDisplay: React.FC<HashDisplayProps> = ({
       {label && (
         <span
           className={`text-[10px] font-mono font-semibold uppercase tracking-wider ${
-            lightMode ? 'text-ec-textMuted' : 'text-ec-tealSlate'
+            lightMode ? 'text-[#52606D]' : 'text-[#9CA1A5]'
           }`}
         >
           {label}
@@ -43,8 +43,8 @@ export const HashDisplay: React.FC<HashDisplayProps> = ({
       <div
         className={`flex items-center justify-between gap-2 border rounded px-2.5 py-1.5 font-mono text-xs group ${
           lightMode
-            ? 'bg-ec-light border-ec-teal/30 text-ec-navy font-semibold'
-            : 'bg-ec-deepNavy border-ec-navy/80 text-ec-light'
+            ? 'bg-[#EBF5F9] border-[#30353A]/30 text-[#111827] font-semibold'
+            : 'bg-[#111315] border-[#30353A] text-[#D5D9DC]'
         }`}
       >
         <span className="truncate select-all" title={hash}>
@@ -54,11 +54,13 @@ export const HashDisplay: React.FC<HashDisplayProps> = ({
           onClick={handleCopy}
           type="button"
           className={`p-1 transition-colors rounded ${
-            lightMode ? 'text-ec-teal hover:text-ec-navy hover:bg-ec-teal/20' : 'text-slate-400 hover:text-white hover:bg-ec-navy'
+            lightMode
+              ? 'text-[#52606D] hover:text-[#111827] hover:bg-[#30353A]/20'
+              : 'text-[#9CA1A5] hover:text-[#F7F7F5] hover:bg-[#181B1E]'
           }`}
           title="Copy full hash to clipboard"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-[#49C995]" /> : <Copy className="w-3.5 h-3.5" />}
         </button>
       </div>
     </div>

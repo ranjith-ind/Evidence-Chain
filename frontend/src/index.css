@@ -5,24 +5,25 @@
 @tailwind utilities;
 
 :root {
-  --ec-navy: #1A3C5C;
-  --ec-deep-navy: #071226;
-  --ec-navy-secondary: #0B1B31;
-  --ec-teal: #3E677B;
-  --ec-teal-slate: #5E858F;
-  --ec-light: #EBF5F9;
-  --ec-white: #FFFFFF;
-  --ec-text-dark: #111827;
-  --ec-text-muted: #52606D;
+  --gf-bg: #111315;
+  --gf-surface: #181B1E;
+  --gf-glass: rgba(24, 27, 30, 0.60);
+  --gf-border: #30353A;
+  --gf-text: #F7F7F5;
+  --gf-muted: #9CA1A5;
+  --gf-accent: #D5D9DC;
+  --gf-success: #49C995;
+  --gf-warning: #E4B94E;
+  --gf-danger: #E96B7A;
 }
 
 @layer base {
   body {
-    @apply bg-ec-deepNavy text-slate-100 font-sans antialiased selection:bg-ec-teal/30 selection:text-white min-h-screen text-xs sm:text-sm;
+    @apply bg-gf-bg text-gf-text font-sans antialiased selection:bg-gf-accent/20 selection:text-white min-h-screen text-xs sm:text-sm;
   }
 }
 
-/* Keyframes for traveling workflow pulse signal */
+/* Traveling Signal Pulse Animation */
 @keyframes travel {
   0% {
     left: 0%;
@@ -37,56 +38,52 @@
   }
 }
 
-@keyframes dash {
-  to {
-    stroke-dashoffset: -40;
-  }
+/* Translucent Glass Panels above background videos */
+.gf-panel {
+  background: rgba(24, 27, 30, 0.60);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #30353A;
+  border-radius: 8px;
 }
 
-/* PPT-Identical Structured Panels */
-.ec-panel {
-  @apply bg-ec-navySecondary border border-ec-navy/60 rounded-lg shadow-sm;
+.gf-panel-header {
+  @apply px-4 py-3 border-b border-gf-border bg-[#181B1E]/80 flex items-center justify-between font-semibold text-xs text-gf-text uppercase tracking-wider font-mono;
 }
 
-.ec-panel-header {
-  @apply px-4 py-3 border-b border-ec-navy/60 bg-ec-deepNavy/80 flex items-center justify-between font-semibold text-xs text-white uppercase tracking-wider font-mono;
+/* Light / Translucent Report Surface */
+.gf-surface-report {
+  background: rgba(248, 249, 250, 0.95);
+  border: 1px solid #30353A;
+  color: #111315;
+  border-radius: 8px;
 }
 
-/* Light Content Surface (White background with Navy text) */
-.ec-surface-light {
-  @apply bg-white border border-ec-teal/20 text-ec-textDark rounded-lg shadow-md;
+/* Primary Button (#181B1E background with #D5D9DC border & #F7F7F5 text) */
+.btn-gf-primary {
+  @apply px-4 py-2 rounded-lg bg-gf-surface hover:bg-gf-border border border-gf-accent/50 text-gf-text font-semibold text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-2;
 }
 
-/* Dark Content Surface (Navy background) */
-.ec-surface-dark {
-  @apply bg-ec-navySecondary border border-ec-navy/80 text-white rounded-lg;
+/* Secondary Button (#111315 background with #30353A border) */
+.btn-gf-secondary {
+  @apply px-4 py-2 rounded-lg bg-gf-bg hover:bg-gf-surface border border-gf-border text-gf-accent text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2;
 }
 
-/* Primary Button (Deep Navy + White text) */
-.btn-ec-primary {
-  @apply px-4 py-2 rounded-lg bg-ec-navy hover:bg-ec-teal text-white font-semibold text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-2;
-}
-
-/* Secondary Button (Teal Border + White/Teal text) */
-.btn-ec-secondary {
-  @apply px-4 py-2 rounded-lg bg-ec-navySecondary border border-ec-teal/60 hover:bg-ec-teal/20 text-ec-light text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2;
-}
-
-/* Table Design System matching PPT */
-.ec-table {
+/* Table Design System */
+.gf-table {
   @apply w-full text-left border-collapse text-xs;
 }
 
-.ec-table th {
-  @apply px-4 py-2.5 font-mono text-[11px] font-semibold text-ec-tealSlate bg-ec-deepNavy border-b border-ec-navy/60 uppercase tracking-wider select-none;
+.gf-table th {
+  @apply px-4 py-2.5 font-mono text-[11px] font-semibold text-gf-muted bg-gf-bg/90 border-b border-gf-border uppercase tracking-wider select-none;
 }
 
-.ec-table td {
-  @apply px-4 py-3 border-b border-ec-navy/40 text-slate-200 font-normal;
+.gf-table td {
+  @apply px-4 py-3 border-b border-gf-border/50 text-slate-200 font-normal;
 }
 
-.ec-table tr:hover td {
-  @apply bg-ec-navy/40 text-white;
+.gf-table tr:hover td {
+  @apply bg-gf-surface/60 text-white;
 }
 
 /* Scrollbars */
@@ -95,12 +92,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #071226;
+  background: #111315;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1A3C5C;
+  background: #30353A;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E677B;
+  background: #9CA1A5;
 }

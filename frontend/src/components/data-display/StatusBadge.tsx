@@ -11,36 +11,36 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = ''
     case 'REGISTERED':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#49C995]/15 text-[#49C995] border border-[#49C995]/40 ${className}`}
         >
-          <ShieldCheck className="w-3 h-3 text-emerald-400" />
+          <ShieldCheck className="w-3 h-3 text-[#49C995]" />
           REGISTERED
         </span>
       )
     case 'PREPARED':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-950/80 text-amber-300 border border-amber-500/40 ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#E4B94E]/15 text-[#E4B94E] border border-[#E4B94E]/40 ${className}`}
         >
-          <Clock className="w-3 h-3 text-amber-400" />
+          <Clock className="w-3 h-3 text-[#E4B94E]" />
           PREPARED
         </span>
       )
     case 'AUTHENTIC':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-950/90 text-emerald-200 border border-emerald-400/60 shadow-sm ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#49C995]/20 text-[#49C995] border border-[#49C995]/50 shadow-sm ${className}`}
         >
-          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+          <CheckCircle2 className="w-3 h-3 text-[#49C995]" />
           AUTHENTIC
         </span>
       )
     case 'TAMPERED':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-rose-950/90 text-rose-200 border border-rose-500/60 shadow-sm ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#E96B7A]/20 text-[#E96B7A] border border-[#E96B7A]/50 shadow-sm ${className}`}
         >
-          <AlertTriangle className="w-3 h-3 text-rose-400" />
+          <AlertTriangle className="w-3 h-3 text-[#E96B7A]" />
           TAMPERED
         </span>
       )
@@ -48,16 +48,16 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = ''
     case 'ACTIVE':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-ec-navy text-ec-light border border-ec-tealSlate/40 ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#181B1E] text-[#F7F7F5] border border-[#30353A] ${className}`}
         >
-          <FolderKanban className="w-3 h-3 text-ec-tealSlate" />
+          <FolderKanban className="w-3 h-3 text-[#D5D9DC]" />
           {status}
         </span>
       )
     default:
       return (
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-medium bg-ec-navySecondary text-slate-300 border border-ec-navy ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-medium bg-[#181B1E] text-[#9CA1A5] border border-[#30353A] ${className}`}
         >
           {status}
         </span>

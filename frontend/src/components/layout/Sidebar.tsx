@@ -28,18 +28,21 @@ export const Sidebar: React.FC = () => {
   ]
 
   return (
-    <aside className="w-60 bg-ec-gradient text-slate-100 flex flex-col justify-between shrink-0 select-none shadow-xl border-r border-ec-navy/60 font-sans">
+    <aside
+      style={{ background: 'rgba(17,19,21,0.82)', backdropFilter: 'blur(12px)' }}
+      className="w-60 text-[#F7F7F5] flex flex-col justify-between shrink-0 select-none border-r border-[#30353A] font-sans z-20 relative"
+    >
       {/* Brand Header */}
-      <div className="p-4 border-b border-ec-navy/50 bg-ec-deepNavy/50 flex flex-col gap-1">
+      <div className="p-4 border-b border-[#30353A] bg-[#111315]/60 flex flex-col gap-1">
         <Link to="/dashboard" className="flex items-center gap-2.5">
-          <div className="p-2 rounded bg-ec-teal/20 border border-ec-tealSlate/40 text-white shadow-sm">
-            <Shield className="w-5 h-5 text-ec-light" />
+          <div className="p-2 rounded bg-[#181B1E] border border-[#30353A] text-[#D5D9DC] shadow-sm">
+            <Shield className="w-5 h-5 text-[#F7F7F5]" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold tracking-tight text-white text-base font-sans">
+            <span className="font-bold tracking-tight text-[#F7F7F5] text-base font-sans">
               EvidenceChain
             </span>
-            <span className="text-[9px] font-mono text-ec-light/80 uppercase tracking-widest">
+            <span className="text-[9px] font-mono text-[#9CA1A5] uppercase tracking-widest">
               INTEGRITY COMMAND
             </span>
           </div>
@@ -47,10 +50,10 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Navigation Links */}
-      <div className="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto bg-ec-deepNavy/60 backdrop-blur-sm">
+      <div className="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto">
         {/* Command Center Group */}
         <div className="flex flex-col gap-1">
-          <span className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-ec-tealSlate mb-1">
+          <span className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#9CA1A5] mb-1">
             Command Center
           </span>
           {commandItems.map((item) => {
@@ -65,11 +68,11 @@ export const Sidebar: React.FC = () => {
                 to={item.path}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-ec-navy/90 text-white font-semibold border-l-2 border-ec-tealSlate shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-ec-navy/40'
+                    ? 'bg-[rgba(213,217,220,0.10)] text-[#F7F7F5] font-semibold border-l-2 border-[#D5D9DC] shadow-sm'
+                    : 'text-[#9CA1A5] hover:text-[#F7F7F5] hover:bg-[#181B1E]/60'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-ec-light' : 'text-ec-tealSlate'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#D5D9DC]' : 'text-[#9CA1A5]'}`} />
                 <span>{item.label}</span>
               </Link>
             )
@@ -77,8 +80,8 @@ export const Sidebar: React.FC = () => {
         </div>
 
         {/* Tools Group */}
-        <div className="flex flex-col gap-1 pt-3 border-t border-ec-navy/50">
-          <span className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-ec-tealSlate mb-1">
+        <div className="flex flex-col gap-1 pt-3 border-t border-[#30353A]">
+          <span className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#9CA1A5] mb-1">
             Tools
           </span>
           {toolItems.map((item) => {
@@ -91,40 +94,40 @@ export const Sidebar: React.FC = () => {
                 to={item.path}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-ec-navy/90 text-white font-semibold border-l-2 border-ec-tealSlate shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-ec-navy/40'
+                    ? 'bg-[rgba(213,217,220,0.10)] text-[#F7F7F5] font-semibold border-l-2 border-[#D5D9DC] shadow-sm'
+                    : 'text-[#9CA1A5] hover:text-[#F7F7F5] hover:bg-[#181B1E]/60'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-ec-light' : 'text-ec-tealSlate'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#D5D9DC]' : 'text-[#9CA1A5]'}`} />
                 <span>{item.label}</span>
               </Link>
             )
           })}
         </div>
 
-        {/* System Health (Collapsed, Non-Dominant Control) */}
-        <div className="flex flex-col gap-2 pt-4 border-t border-ec-navy/60 px-1">
-          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ec-tealSlate flex items-center gap-1.5">
-            <Activity className="w-3 h-3 text-emerald-400" />
+        {/* System Health */}
+        <div className="flex flex-col gap-2 pt-4 border-t border-[#30353A] px-1">
+          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#9CA1A5] flex items-center gap-1.5">
+            <Activity className="w-3 h-3 text-[#49C995]" />
             <span>System Health</span>
           </span>
 
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 p-2 rounded bg-ec-navySecondary/90 border border-ec-navy/60">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#F7F7F5] p-2 rounded bg-[#181B1E]/90 border border-[#30353A]">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <Cpu className="w-3.5 h-3.5 text-ec-tealSlate" />
+              <span className="w-2 h-2 rounded-full bg-[#49C995]" />
+              <Cpu className="w-3.5 h-3.5 text-[#D5D9DC]" />
               <span>Algorand</span>
             </div>
-            <span className="text-white font-bold">App #1027</span>
+            <span className="text-[#F7F7F5] font-bold">App #1027</span>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 p-2 rounded bg-ec-navySecondary/90 border border-ec-navy/60">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#F7F7F5] p-2 rounded bg-[#181B1E]/90 border border-[#30353A]">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-ec-tealSlate" />
-              <HardDrive className="w-3.5 h-3.5 text-ec-tealSlate" />
+              <span className="w-2 h-2 rounded-full bg-[#D5D9DC]" />
+              <HardDrive className="w-3.5 h-3.5 text-[#D5D9DC]" />
               <span>IPFS</span>
             </div>
-            <span className="text-ec-light">Available</span>
+            <span className="text-[#9CA1A5]">Available</span>
           </div>
         </div>
       </div>

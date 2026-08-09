@@ -11,11 +11,11 @@ export const VideoAtmosphere: React.FC<VideoAtmosphereProps> = ({
 }) => {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none z-0 select-none ${className}`}>
-      {/* LOWEST BASE LAYER: Dark Navy background */}
-      <div className="absolute inset-0 bg-ec-deepNavy" />
+      {/* LOWEST BASE LAYER: Graphite Forensic #111315 Background */}
+      <div className="absolute inset-0 bg-[#111315]" />
 
-      {/* HORIZONTAL VIDEO LAYER (Main Landscape Atmosphere) */}
-      <div className="absolute inset-0 z-0 opacity-25 mix-blend-screen">
+      {/* HORIZONTAL VIDEO LAYER (Main Landscape Atmosphere, Opacity 38%) */}
+      <div className="absolute inset-0 z-0 opacity-40">
         <video
           autoPlay
           loop
@@ -30,7 +30,7 @@ export const VideoAtmosphere: React.FC<VideoAtmosphereProps> = ({
 
       {/* DEDICATED VERTICAL VIDEO LAYER (Right-Side Vertical Visual Region on Desktop) */}
       {showVerticalPanel && (
-        <div className="hidden xl:block absolute right-0 top-0 bottom-0 w-80 z-0 opacity-30 border-l border-ec-navy/50 overflow-hidden shadow-2xl">
+        <div className="hidden xl:block absolute right-0 top-0 bottom-0 w-80 z-0 opacity-45 border-l border-[#30353A] overflow-hidden shadow-2xl">
           <video
             autoPlay
             loop
@@ -42,16 +42,16 @@ export const VideoAtmosphere: React.FC<VideoAtmosphereProps> = ({
             <source src="/videos/bg_vertical.mp4" type="video/mp4" />
           </video>
 
-          {/* Dark Overlay over Vertical Video */}
-          <div className="absolute inset-0 bg-gradient-to-t from-ec-deepNavy via-ec-deepNavy/60 to-transparent" />
+          {/* Subtle Dark Gradient Overlay over Vertical Video */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111315] via-[#111315]/40 to-transparent" />
         </div>
       )}
 
-      {/* DARK READABILITY OVERLAY (Guarantees 100% Text Legibility) */}
-      <div className="absolute inset-0 bg-ec-deepNavy/70 backdrop-blur-[1px] z-1" />
+      {/* DARK READABILITY OVERLAY (Subtle Navy-Black Overlay for Text Contrast) */}
+      <div className="absolute inset-0 bg-[#111315]/45 backdrop-blur-[0.5px] z-1" />
 
-      {/* GRADIENT READABILITY MASK */}
-      <div className="absolute inset-0 bg-gradient-to-b from-ec-deepNavy/90 via-transparent to-ec-deepNavy/95 z-1" />
+      {/* GRADIENT MASK FOR TOP HEADER & BOTTOM CONTRAST */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#111315]/70 via-transparent to-[#111315]/80 z-1" />
     </div>
   )
 }
