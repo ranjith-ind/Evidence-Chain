@@ -19,7 +19,9 @@
 
 @layer base {
   body {
-    @apply bg-gf-bg text-gf-text font-sans antialiased selection:bg-gf-accent/20 selection:text-white min-h-screen text-xs sm:text-sm;
+    background-color: #111315;
+    color: #F7F7F5;
+    @apply font-sans antialiased min-h-screen text-xs sm:text-sm;
   }
 }
 
