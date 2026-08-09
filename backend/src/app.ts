@@ -2,6 +2,7 @@ import express, { Application } from 'express'
 import cors from 'cors'
 import { createEvidenceRouter } from './routes/evidence.routes'
 import { createCaseRouter } from './routes/case.routes'
+import x402Router from './routes/x402.routes'
 import { EvidenceController } from './controllers/evidence.controller'
 import { errorHandler } from './middleware/error-handler'
 
@@ -25,6 +26,7 @@ export function createApp(): Application {
   // API routes
   app.use('/api/cases', createCaseRouter())
   app.use('/api/evidence', createEvidenceRouter())
+  app.use('/api/x402', x402Router)
 
   // Global error handler
   app.use(errorHandler)

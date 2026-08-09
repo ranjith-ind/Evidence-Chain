@@ -17,6 +17,11 @@ export interface AppConfig {
   kuboApiUrl: string
   kuboGatewayUrl: string
   maxFileSizeBytes: number
+  x402PriceMicroAlgos: bigint
+  x402RecipientAddress: string
+  x402Network: string
+  x402PaymentTimeoutSeconds: number
+  x402SigningSecret: string
 }
 
 const getEnvNumber = (key: string, defaultValue: number): number => {
@@ -41,4 +46,10 @@ export const config: AppConfig = {
   kuboApiUrl: process.env.KUBO_API_URL || 'http://127.0.0.1:5001/api/v0',
   kuboGatewayUrl: process.env.KUBO_GATEWAY_URL || 'http://127.0.0.1:8080/ipfs/',
   maxFileSizeBytes: getEnvNumber('MAX_FILE_SIZE_BYTES', 10485760), // 10MB default
+  x402PriceMicroAlgos: BigInt(process.env.X402_PRICE_MICROALGOS || '100000'), // 0.1 ALGO
+  x402RecipientAddress:
+    process.env.X402_RECIPIENT_ADDRESS || 'PYCHHLOG5JWKMWANTUYGDBHCPTOIBZ7VXWUKSLVMAIJL6DJGIEFOJICZZI',
+  x402Network: process.env.X402_NETWORK || 'algorand-localnet',
+  x402PaymentTimeoutSeconds: getEnvNumber('X402_PAYMENT_TIMEOUT_SECONDS', 600), // 10 minutes
+  x402SigningSecret: process.env.X402_SIGNING_SECRET || 'dev_secret_x402_signing_key_2026',
 }

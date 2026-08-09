@@ -84,6 +84,7 @@ model Evidence {
   uploaderUser     User?          @relation(fields: [uploaderUserId], references: [id])
   verifications    VerificationRecord[]
   auditLogs        AuditLog[]
+  x402Payments     X402Payment[]
 
   @@index([evidenceId])
   @@index([caseId])
@@ -104,12 +105,35 @@ model VerificationRecord {
   verifiedAt      DateTime           @default(now())
   verifierAddress String?
   requestSource   String?
+  paymentTxId     String?
 
   evidence        Evidence           @relation(fields: [evidenceId], references: [evidenceId])
+  x402Payment     X402Payment?
 
   @@index([evidenceId])
   @@index([verifiedAt])
   @@map("verification_records")
+}
+
+model X402Payment {
+  id                   String   @id @default(uuid())
+  paymentTxId          String   @unique
+  paymentReference     String   @unique
+  evidenceId           String
+  payerAddress         String
+  amountMicroAlgos     BigInt
+  recipientAddress     String
+  status               String   @default("CONSUMED")
+  consumedAt           DateTime @default(now())
+  verificationRecordId String?  @unique
+
+  evidence             Evidence           @relation(fields: [evidenceId], references: [evidenceId])
+  verificationRecord   VerificationRecord? @relation(fields: [verificationRecordId], references: [id], onDelete: Cascade)
+
+  @@index([paymentTxId])
+  @@index([paymentReference])
+  @@index([evidenceId])
+  @@map("x402_payments")
 }
 
 model AuditLog {
