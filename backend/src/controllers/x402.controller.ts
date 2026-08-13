@@ -107,7 +107,7 @@ export class X402Controller {
         calculatedHash: candidateHash,
         registeredHash,
         match,
-        algorandAppId: '1027',
+        algorandAppId: (process.env.EVIDENCE_REGISTRY_APP_ID || '1006'),
         registrationTxId: onChainRecord.registrationTxId || undefined,
         verifiedAt: verificationRecord.verifiedAt.toISOString(),
         payment: {

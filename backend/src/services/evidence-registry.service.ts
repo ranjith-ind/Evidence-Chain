@@ -8,7 +8,7 @@ export class EvidenceRegistryService {
 
   constructor() {
     this.algorand = AlgorandClient.fromEnvironment()
-    this.appId = BigInt(config.evidenceRegistryAppId || '1027')
+    this.appId = BigInt(config.evidenceRegistryAppId || '1006')
   }
 
   public static getEvBox(id: string): Uint8Array {

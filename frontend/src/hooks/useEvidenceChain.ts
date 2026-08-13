@@ -102,3 +102,19 @@ export function useTransferCustodyMutation() {
     },
   })
 }
+
+export function useVerifyEvidencePaidMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (params: { formData: FormData; paymentTxId?: string; paymentReference?: string }) =>
+      apiService.verifyEvidencePaid(params.formData, params.paymentTxId, params.paymentReference),
+    onSuccess: (_, variables) => {
+      const evidenceId = variables.formData.get('evidenceId') as string
+      if (evidenceId) {
+        queryClient.invalidateQueries({ queryKey: ['evidence', evidenceId] })
+      }
+      queryClient.invalidateQueries({ queryKey: ['stats'] })
+    },
+  })
+}
+

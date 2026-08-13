@@ -107,7 +107,7 @@ export class EvidenceService {
       return {
         evidenceId,
         txId: prepared.registrationTxId || 'ALREADY_REGISTERED',
-        appId: BigInt(process.env.EVIDENCE_REGISTRY_APP_ID || '1027'),
+        appId: BigInt(process.env.EVIDENCE_REGISTRY_APP_ID || '1006'),
         status: 'REGISTERED',
         alreadyRegistered: true,
       }

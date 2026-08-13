@@ -66,7 +66,7 @@ const STEPS: StepDef[] = [
     key: 'blockchain',
     numStr: '04',
     title: 'ALGORAND',
-    subtitle: 'EvidenceRegistry · App #1027',
+    subtitle: 'EvidenceRegistry · App #1006',
     desc: 'Integrity hash anchored on Algorand',
     icon: Cpu,
   },

@@ -127,7 +127,7 @@ export const UploadEvidenceView: React.FC = () => {
             <div className="border-b border-ec-navy pb-3 mb-6">
               <h1 className="text-lg font-bold text-white tracking-tight">Evidence Intake Console</h1>
               <p className="text-xs text-slate-300 mt-0.5">
-                Ingest digital evidence file, compute SHA-256 digest, upload to IPFS, and anchor on Algorand App #1027
+                Ingest digital evidence file, compute SHA-256 digest, upload to IPFS, and anchor on Algorand App #1006
               </p>
             </div>
 
@@ -263,7 +263,7 @@ export const UploadEvidenceView: React.FC = () => {
                   onClick={handleCommitRegistration}
                   className="w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-mono shadow-sm"
                 >
-                  Commit Algorand Smart Contract Registration (App #1027) →
+                  Commit Algorand Smart Contract Registration (App #1006) →
                 </button>
               </div>
             )}
@@ -272,7 +272,7 @@ export const UploadEvidenceView: React.FC = () => {
             {step === 'BLOCKCHAIN' && (
               <div className="py-12 text-center flex flex-col items-center gap-3 font-mono">
                 <div className="w-8 h-8 rounded-full border-2 border-emerald-500/30 border-t-emerald-500 animate-spin" />
-                <p className="text-xs font-bold text-white">Submitting to Algorand Smart Contract App #1027...</p>
+                <p className="text-xs font-bold text-white">Submitting to Algorand Smart Contract App #1006...</p>
                 <p className="text-[11px] text-slate-400">Executing registerEvidence with required method-specific box references</p>
               </div>
             )}
@@ -288,7 +288,7 @@ export const UploadEvidenceView: React.FC = () => {
                   <div className="text-xs flex flex-col gap-1 text-slate-300">
                     <div>Evidence ID: <strong className="text-ec-light">{registeredResult.evidenceId}</strong></div>
                     <div>Transaction ID: <strong className="text-emerald-400">{registeredResult.txId}</strong></div>
-                    <div>App ID: <strong className="text-white">1027</strong></div>
+                    <div>App ID: <strong className="text-white">1006</strong></div>
                   </div>
                 </div>
 

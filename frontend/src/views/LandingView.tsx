@@ -72,7 +72,7 @@ export const LandingView: React.FC = () => {
           </div>
           <h3 className="text-lg font-bold text-white">3. Algorand Anchor</h3>
           <p className="text-xs text-gray-400 leading-relaxed">
-            Registers evidence hash and IPFS CID on Algorand App #1027 with box storage for verifiable custody management.
+            Registers evidence hash and IPFS CID on Algorand App #1006 with box storage for verifiable custody management.
           </p>
         </div>
       </div>

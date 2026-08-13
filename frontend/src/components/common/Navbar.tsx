@@ -60,7 +60,7 @@ export const Navbar: React.FC = () => {
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-gray-800 text-xs font-mono">
             <Cpu className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
             <span className="text-gray-400">Algorand LocalNet</span>
-            <span className="text-cyan-400 font-semibold">App #1027</span>
+            <span className="text-cyan-400 font-semibold">App #1006</span>
           </div>
         </div>
       </div>

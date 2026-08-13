@@ -62,7 +62,7 @@ export const Header: React.FC = () => {
           <Activity className="w-3.5 h-3.5 text-[#49C995] animate-pulse" />
           <span>LocalNet</span>
           <span className="text-[#9CA1A5]">•</span>
-          <span className="text-[#D5D9DC] font-bold">App #1027</span>
+          <span className="text-[#D5D9DC] font-bold">App #1006</span>
           <span className="text-[#9CA1A5]">•</span>
           <span className="text-[#9CA1A5]">IPFS</span>
         </div>

@@ -39,7 +39,7 @@ export const config: AppConfig = {
   indexerServer: process.env.INDEXER_SERVER || 'http://localhost',
   indexerPort: getEnvNumber('INDEXER_PORT', 8980),
   indexerToken: process.env.INDEXER_TOKEN || 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-  evidenceRegistryAppId: BigInt(process.env.EVIDENCE_REGISTRY_APP_ID || '1027'),
+  evidenceRegistryAppId: BigInt(process.env.EVIDENCE_REGISTRY_APP_ID || '1006'),
   ipfsProvider: (process.env.IPFS_PROVIDER as 'mock' | 'pinata' | 'kubo') || 'mock',
   pinataJwt: process.env.PINATA_JWT || '',
   pinataGateway: process.env.PINATA_GATEWAY || 'https://gateway.pinata.cloud/ipfs/',

@@ -102,3 +102,53 @@ export interface DashboardStats {
   authenticVerifications: number
   tamperedVerifications: number
 }
+
+export interface X402PaymentRequirement {
+  protocol: string
+  network: string
+  currency: string
+  amountMicroAlgos: number
+  amountAlgo: string
+  recipient: string
+  reference: string
+  noteRequirement: string
+  expiresAt: string
+  evidenceId: string
+}
+
+export interface X402PaymentRequiredResponse {
+  error: string
+  message: string
+  payment: X402PaymentRequirement
+}
+
+export interface X402VerificationReport {
+  reportId: string
+  evidenceId: string
+  caseId?: string
+  result: 'AUTHENTIC' | 'TAMPERED'
+  calculatedHash: string
+  registeredHash: string
+  match: boolean
+  algorandAppId: string
+  registrationTxId?: string
+  verifiedAt: string
+  payment: {
+    paymentTxId: string
+    paymentReference: string
+    payerAddress: string
+    amountMicroAlgos: string
+    recipientAddress: string
+  }
+}
+
+export interface X402VerificationSuccessResponse {
+  success: boolean
+  report: X402VerificationReport
+  receipt: {
+    receiptId: string
+    signature: string
+    signingAlgorithm: string
+  }
+}
+

@@ -35,7 +35,7 @@ async function seedData() {
   const ev1Id = prep1Res.body.evidenceId
   console.log('✓ Prepared Evidence 1:', ev1Id)
 
-  // 4. Register Evidence 1 on Algorand App #1027
+  // 4. Register Evidence 1 on Algorand App #1006
   const reg1Res = await request(app)
     .post('/api/evidence/register')
     .send({ evidenceId: ev1Id })

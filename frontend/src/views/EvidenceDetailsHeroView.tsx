@@ -193,7 +193,7 @@ export const EvidenceDetailsHeroView: React.FC = () => {
           </div>
           <div>
             <span className="text-[#9CA1A5] text-[10px] uppercase block">Application ID</span>
-            <span className="text-[#D5D9DC] font-bold">#1027</span>
+            <span className="text-[#D5D9DC] font-bold">#1006</span>
           </div>
           <div>
             <span className="text-[#9CA1A5] text-[10px] uppercase block">Registration Transaction</span>
@@ -267,7 +267,7 @@ export const EvidenceDetailsHeroView: React.FC = () => {
           <div className="gf-panel max-w-md w-full p-6 flex flex-col gap-4 border-[#30353A] shadow-2xl">
             <h3 className="text-base font-bold text-[#F7F7F5]">Transfer Evidence Custody</h3>
             <p className="text-xs text-[#9CA1A5]">
-              Submits a transferCustody transaction to Algorand smart contract App #1027 box storage.
+              Submits a transferCustody transaction to Algorand smart contract App #1006 box storage.
             </p>
 
             {transferError && (
@@ -277,8 +277,33 @@ export const EvidenceDetailsHeroView: React.FC = () => {
             )}
 
             <form onSubmit={handleTransferSubmit} className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-[#9CA1A5]">New Custodian Algorand Address *</label>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-[#9CA1A5]">New Custodian Algorand Address *</label>
+                  <span className="text-[10px] text-[#9CA1A5] font-mono">Demo Presets:</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNewCustodian('F5IYZGPCK4YWJSMSCSVO3GBJE47N5LRJROMYYUBHWB5VFMAMTGEHVBF3UQ')
+                      if (!actionReason) setActionReason('Transferred to District Evidence Vault B')
+                    }}
+                    className="px-2 py-1 rounded bg-[#111315] hover:bg-[#181B1E] border border-[#30353A] text-[10px] font-mono text-[#D5D9DC]"
+                  >
+                    + District Vault B
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNewCustodian('PYCHHLOG5JWKMWANTUYGDBHCPTOIBZ7VXWUKSLVMAIJL6DJGIEFOJICZZI')
+                      if (!actionReason) setActionReason('Transferred back to Chief Forensic Investigator')
+                    }}
+                    className="px-2 py-1 rounded bg-[#111315] hover:bg-[#181B1E] border border-[#30353A] text-[10px] font-mono text-[#D5D9DC]"
+                  >
+                    + Chief Investigator
+                  </button>
+                </div>
                 <input
                   type="text"
                   value={newCustodian}

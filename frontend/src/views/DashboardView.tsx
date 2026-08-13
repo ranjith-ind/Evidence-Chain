@@ -30,7 +30,7 @@ export const DashboardView: React.FC = () => {
             <span className="text-xs font-semibold text-[#D5D9DC]">Evidence Integrity Command Center</span>
           </div>
           <p className="text-xs text-[#9CA1A5] mt-1 font-sans">
-            Cryptographic evidence protection • IPFS • Algorand App #1027 • x402
+            Cryptographic evidence protection • IPFS • Algorand App #1006 • x402
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export const DashboardView: React.FC = () => {
                     <div className="flex flex-col">
                       <span className="font-bold text-[#F7F7F5]">{ev.evidenceId}</span>
                       <span className="text-[10px] text-[#9CA1A5]">
-                        {ev.status === 'REGISTERED' ? 'Blockchain anchored on App #1027' : 'Prepared for registration'}
+                        {ev.status === 'REGISTERED' ? 'Blockchain anchored on App #1006' : 'Prepared for registration'}
                       </span>
                     </div>
                   </div>

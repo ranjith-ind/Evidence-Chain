@@ -184,7 +184,7 @@ async function verifyFullSystem() {
     assertSection(
       regRes.status === 200 && !!registrationTxId && onChainRecord !== null && onChainRecord?.evidenceId === evidenceId,
       'E. Algorand Registration',
-      `Registered on-chain (TxID: ${registrationTxId.substring(0, 16)}..., App ID: 1027)`,
+      `Registered on-chain (TxID: ${registrationTxId.substring(0, 16)}..., App ID: 1006)`,
     )
   } catch (err: any) {
     assertSection(false, 'E. Algorand Registration', `On-chain registration error: ${err.message}`)
@@ -420,7 +420,7 @@ async function verifyFullSystem() {
       calculatedHash: expectedSha256,
       registeredHash: expectedSha256,
       match: true,
-      algorandAppId: '1027',
+      algorandAppId: '1006',
       verifiedAt: new Date().toISOString(),
       payment: {
         paymentTxId,

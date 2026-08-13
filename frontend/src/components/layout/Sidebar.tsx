@@ -118,7 +118,7 @@ export const Sidebar: React.FC = () => {
               <Cpu className="w-3.5 h-3.5 text-[#D5D9DC]" />
               <span>Algorand</span>
             </div>
-            <span className="text-[#F7F7F5] font-bold">App #1027</span>
+            <span className="text-[#F7F7F5] font-bold">App #1006</span>
           </div>
 
           <div className="flex items-center justify-between text-[11px] font-mono text-[#F7F7F5] p-2 rounded bg-[#181B1E]/90 border border-[#30353A]">
